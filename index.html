@@ -372,14 +372,32 @@
     box-shadow: 0 20px 44px rgba(0, 0, 0, 0.38);
   }
   .flip-front {
-    background: linear-gradient(180deg, rgba(255,255,255,0.03) 0%, rgba(13,18,30,0.95) 100%);
-  }
-  .flip-back {
-    transform: rotateY(180deg);
-    background: #0B111E;
-    border-color: rgba(96, 165, 250, 0.38);
-    padding: 22px;
-  }
+  background: linear-gradient(180deg, rgba(255,255,255,0.03) 0%, rgba(13,18,30,0.95) 100%);
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+.flip-back {
+  transform: rotateY(180deg);
+  background: #0B111E;
+  border-color: rgba(96, 165, 250, 0.38);
+  padding: 22px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+.flip-card.flipped .flip-front {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.flip-card.flipped .flip-back {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
   .card-top-meta {
     display: flex;
     align-items: center;
