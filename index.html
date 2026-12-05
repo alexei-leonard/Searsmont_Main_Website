@@ -80,7 +80,7 @@
   .nav-links {
     display: flex;
     align-items: center;
-    gap: 28px;
+    gap: 26px;
   }
   .nav-links a {
     color: var(--ink-muted);
@@ -96,6 +96,10 @@
     gap: 10px;
   }
   .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
     padding: 8px 14px;
     border-radius: 8px;
     border: 1px solid var(--border-strong);
@@ -110,6 +114,7 @@
   .btn-primary {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 8px;
     padding: 9px 16px;
     border-radius: 8px;
@@ -611,6 +616,65 @@
     margin-right: 4px;
   }
 
+  /* About Section */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 0.85fr;
+    gap: 44px;
+    align-items: start;
+    margin-top: 36px;
+  }
+  .about-prose p {
+    margin: 0 0 18px;
+    font-size: 15.5px;
+    line-height: 1.72;
+    color: var(--ink-muted);
+  }
+  .about-prose p:last-child { margin-bottom: 0; }
+  .about-prose strong { color: var(--ink); font-weight: 600; }
+  .about-prose a {
+    color: var(--seafoam);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(45, 212, 191, 0.35);
+    transition: border-color 0.15s;
+  }
+  .about-prose a:hover { border-color: var(--seafoam); }
+
+  .about-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-strong);
+    border-radius: 16px;
+    padding: 26px;
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.32);
+  }
+  .about-meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+  }
+  .about-meta-row:last-of-type { border-bottom: none; }
+  .about-meta-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .about-meta-val {
+    color: var(--ink);
+    font-weight: 500;
+    text-align: right;
+  }
+  .about-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+  }
+
   /* Gradient Banner CTA (Accelerant bottom gradient) */
   .cta-gradient {
     padding: 88px 24px;
@@ -635,9 +699,17 @@
     flex-wrap: wrap;
     gap: 16px;
   }
+  .foot-links a {
+    color: var(--ink-muted);
+    text-decoration: none;
+    margin-right: 18px;
+    transition: color 0.15s;
+  }
+  .foot-links a:last-child { margin-right: 0; }
+  .foot-links a:hover { color: #fff; }
 
   @media (max-width: 1024px) {
-    .hero-grid, .flip-grid, .process-shell { grid-template-columns: 1fr; }
+    .hero-grid, .flip-grid, .process-shell, .about-grid { grid-template-columns: 1fr; }
     .flip-card { height: 500px; }
     .process-col { border-right: none; border-bottom: 1px solid var(--border); }
     .process-col:last-child { border-bottom: none; }
@@ -663,11 +735,12 @@
     <div class="nav-links">
       <a href="#practices">Practice Lines</a>
       <a href="#methodology">Methodology</a>
-      <a href="#distribution">Co-Broker &amp; MGA Access</a>
+      <a href="#about">About</a>
+      <a href="#distribution">Co-Broker Access</a>
     </div>
     <div class="nav-actions">
       <a href="https://ledger.searsmontrisk.com" class="btn-ghost">Live WA Schedule</a>
-      <a href="mailto:desk@searsmontrisk.com?subject=Searsmont%20Risk%20%E2%80%94%20Territory%20%26%20Program%20Inquiry" class="btn-primary">Get in Touch &rarr;</a>
+      <a href="mailto:searsmontrisk@gmail.com?subject=Searsmont%20Risk%20%E2%80%94%20Territory%20%26%20Program%20Inquiry" class="btn-primary">Get in Touch &rarr;</a>
     </div>
   </nav>
 </div>
@@ -770,7 +843,7 @@
 
     <div class="flip-grid">
 
-      <!-- FLIP CARD 1: WA CONTRACTORS & FLEETS (LIVE SUPABASE) -->
+      <!-- FLIP CARD 1: WA CONTRACTORS & FLEETS -->
       <div class="flip-card" id="card-wa">
         <div class="flip-inner">
           <!-- Front -->
@@ -778,7 +851,7 @@
             <div>
               <div class="card-top-meta">
                 <span class="card-num">01 / CONSTRUCTION &amp; FLEET</span>
-                <span class="status-chip chip-live">Live Supabase Feed</span>
+                <span class="status-chip chip-live">Live Statutory Feed</span>
               </div>
               <h3 class="card-title">WA Middle-Market Contractors</h3>
               <p class="card-desc">
@@ -825,12 +898,12 @@
             <div class="mini-list" id="miniWaList">
               <div style="color:var(--ink-muted); font-size:12px; padding:20px 0; text-align:center;">Connecting to Searsmont schedule…</div>
             </div>
-            <a href="https://ledger.searsmontrisk.com" class="btn-primary" style="width:100%; justify-content:center;">Open Full Interactive Schedule &rarr;</a>
+            <a href="https://ledger.searsmontrisk.com" class="btn-primary" style="width:100%;">Open Full Interactive Schedule &rarr;</a>
           </div>
         </div>
       </div>
 
-      <!-- FLIP CARD 2: CALIFORNIA TURBINE & PART 135 ROTORCRAFT (LIVE SUPABASE) -->
+      <!-- FLIP CARD 2: CALIFORNIA TURBINE & PART 135 ROTORCRAFT -->
       <div class="flip-card" id="card-av">
         <div class="flip-inner">
           <!-- Front -->
@@ -838,7 +911,7 @@
             <div>
               <div class="card-top-meta">
                 <span class="card-num">02 / AVIATION &amp; ROTORCRAFT</span>
-                <span class="status-chip chip-live">Live Supabase Feed</span>
+                <span class="status-chip chip-live">Live FAA / FCC Feed</span>
               </div>
               <h3 class="card-title">CA Turbine &amp; Part 135 Rotorcraft</h3>
               <p class="card-desc">
@@ -885,7 +958,7 @@
             <div class="mini-list" id="miniAvList">
               <div style="color:var(--ink-muted); font-size:12px; padding:20px 0; text-align:center;">Connecting to aviation ledger…</div>
             </div>
-            <a href="https://aviation.searsmontrisk.com" class="btn-primary" style="width:100%; justify-content:center;">Open Full Aviation Schedule &rarr;</a>
+            <a href="https://aviation.searsmontrisk.com" class="btn-primary" style="width:100%;">Open Full Aviation Schedule &rarr;</a>
           </div>
         </div>
       </div>
@@ -956,7 +1029,7 @@
                 <div class="mini-row-sub"><span>Decorative Arts &amp; Wine</span><span>High-Limit Specie</span></div>
               </div>
             </div>
-            <a href="mailto:desk@searsmontrisk.com?subject=Specialty%20Auction%20%26%20Specie%20Schedule%20Access" class="btn-primary" style="width:100%; justify-content:center;">Request Specie Territory Cut &rarr;</a>
+            <a href="mailto:searsmontrisk@gmail.com?subject=Specialty%20Auction%20%26%20Specie%20Schedule%20Access" class="btn-primary" style="width:100%;">Request Specie Territory Cut &rarr;</a>
           </div>
         </div>
       </div>
@@ -974,7 +1047,7 @@
       <span class="serif-italic">Turned into clean placement targets.</span>
     </h2>
     <p class="section-lead">
-      Raw state databases are noisy, duplicated, and missing operational context. Our automated pipelines reconcile entity records twice weekly before surfacing active renewal windows.
+      Raw state databases are noisy, duplicated, and missing operational context. Our automated pipelines reconcile entity records before surfacing active renewal windows.
     </p>
 
     <div class="process-shell">
@@ -1026,10 +1099,62 @@
   </div>
 </section>
 
+<!-- 03 / About the Desk -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="section-eyebrow">03 / About the Desk</div>
+    <h2>
+      Built from the account management desk,
+      <span class="serif-italic">not a software pitch deck.</span>
+    </h2>
+
+    <div class="about-grid">
+      <div class="about-prose">
+        <p>
+          Searsmont Risk grew out of a bottleneck anyone who has worked at a small independent agency knows well. When I was managing commercial P&amp;C accounts, I was buried in day-to-day service work—and every time a tough requote or new submission landed on my desk, the best underwriting edge never came from overpriced x-date software. It came from digging into public registries to see what an operation was actually running.
+        </p>
+        <p>
+          Cold calling off generic lists was hit-or-miss, enterprise lead platforms weren't in the budget, and between servicing a book there was never time to build a real outbound workflow. After stepping away from the agency side to work in military geospatial engineering, the mapping and data-pipeline skills transferred straight back to commercial insurance.
+        </p>
+        <p>
+          Today, <strong>Searsmont Valley Management, LLC</strong> (WA P&amp;C Producer #1017377) cross-links primary state and federal filings—WA L&amp;I, FMCSA/USDOT, FAA registries, and FCC licenses—into clean, pre-renewal schedules so specialty brokers and MGAs can spend less time hunting and more time quoting winnable accounts.
+        </p>
+        <p>
+          If you have deeper filters in mind, suggestions, comments, or want to see how we could custom-code a schedule for a specific niche you're chasing down, feel free to hit me up on <a href="https://www.linkedin.com/in/lukusleonard/" target="_blank" rel="noopener noreferrer">LinkedIn</a> or email me directly at <a href="mailto:searsmontrisk@gmail.com">searsmontrisk@gmail.com</a>.
+        </p>
+      </div>
+
+      <div class="about-card">
+        <div class="mono" style="font-size:11px; color:var(--seafoam); letter-spacing:0.08em; margin-bottom:14px;">DESK CREDENTIALS</div>
+        <div class="about-meta-row">
+          <span class="about-meta-label">Operating Entity</span>
+          <span class="about-meta-val">Searsmont Valley Management, LLC</span>
+        </div>
+        <div class="about-meta-row">
+          <span class="about-meta-label">Licensure</span>
+          <span class="about-meta-val">WA P&amp;C Producer #1017377</span>
+        </div>
+        <div class="about-meta-row">
+          <span class="about-meta-label">Primary Base</span>
+          <span class="about-meta-val">Puget Sound, WA</span>
+        </div>
+        <div class="about-meta-row">
+          <span class="about-meta-label">Core Stack</span>
+          <span class="about-meta-val">WA L&amp;I &bull; FMCSA &bull; FAA &bull; FCC</span>
+        </div>
+        <div class="about-actions">
+          <a href="https://www.linkedin.com/in/lukusleonard/" target="_blank" rel="noopener noreferrer" class="btn-primary" style="width:100%;">Connect on LinkedIn &nearr;</a>
+          <a href="mailto:searsmontrisk@gmail.com?subject=Searsmont%20Risk%20%E2%80%94%20Custom%20Schedule%20%2F%20Feedback" class="btn-ghost" style="width:100%;">Email searsmontrisk@gmail.com</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- Bottom Gradient CTA (Accelerant inspired) -->
 <section class="cta-gradient" id="distribution">
   <div class="container" style="max-width:720px;">
-    <div class="section-eyebrow" style="color:var(--seafoam);">03 / Distribution &amp; Co-Brokerage</div>
+    <div class="section-eyebrow" style="color:var(--seafoam);">04 / Distribution &amp; Co-Brokerage</div>
     <h2 style="font-size:clamp(32px, 4vw, 48px);">
       Built for specialty producers
       <span class="serif-italic">and forward-looking MGAs.</span>
@@ -1049,22 +1174,24 @@
     <div>
       <strong style="color:var(--ink);">Searsmont Risk</strong> &mdash; Operated by Searsmont Valley Management, LLC &bull; WA Licensed Insurance Producer #1017377
     </div>
-    <div class="mono">
-      <a href="https://ledger.searsmontrisk.com" style="color:var(--ink-muted); text-decoration:none; margin-right:18px;">ledger.searsmontrisk.com</a>
-      <a href="https://aviation.searsmontrisk.com" style="color:var(--ink-muted); text-decoration:none; margin-right:18px;">aviation.searsmontrisk.com</a>
-      <a href="mailto:desk@searsmontrisk.com" style="color:var(--ink-muted); text-decoration:none;">desk@searsmontrisk.com</a>
+    <div class="mono foot-links">
+      <a href="#about">About</a>
+      <a href="https://ledger.searsmontrisk.com">ledger.searsmontrisk.com</a>
+      <a href="https://aviation.searsmontrisk.com">aviation.searsmontrisk.com</a>
+      <a href="https://www.linkedin.com/in/lukusleonard/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="mailto:searsmontrisk@gmail.com">searsmontrisk@gmail.com</a>
     </div>
   </div>
 </footer>
 
 <script>
-// --- WA CONTRACTORS SUPABASE ---
+// --- WA CONTRACTORS FEED ---
 const SUPABASE_URL = "https://jhisabcjarskgttboyti.supabase.co";
 const SUPABASE_KEY = "sb_publishable_N3I24ZYALl-D7TQnj6MlXg_PQ4faA-4";
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const ES_REGEX = /(specialty|surp|lloyd|admiral|scottsdale|canopius|kinsale|crum|aspen|capitol|clear blue|obsidian|richmond|southlake|markel|ascot)/i;
 
-// --- CA AVIATION SUPABASE (REST FETCH) ---
+// --- CA AVIATION FEED ---
 const AV_API_URL = "https://ucoqsqxrofngqbpdwqgn.supabase.co/rest/v1/ca_aviation_teaser?select=*";
 const AV_API_KEY = "sb_publishable_TjHh3y-C-KGaf0pIM6J97g_WA5g7LLD";
 
