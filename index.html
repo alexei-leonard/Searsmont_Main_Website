@@ -284,7 +284,7 @@
     text-align: center;
   }
 
-  /* Institutional Metrics Strip (Accelerant inspired) */
+  /* Institutional Metrics Strip */
   .metrics-band {
     background: var(--bg-elevated);
     border-bottom: 1px solid var(--border);
@@ -675,7 +675,7 @@
     margin-top: 20px;
   }
 
-  /* Gradient Banner CTA (Accelerant bottom gradient) */
+  /* Gradient Banner CTA */
   .cta-gradient {
     padding: 88px 24px;
     background:
@@ -787,8 +787,8 @@
               <div class="node-desc">Power units, drivers &amp; cargo</div>
             </div>
             <div class="node-box">
-              <div class="node-code">FAA + FCC PART 87</div>
-              <div class="node-desc">Turbine rotorcraft &amp; Part 135</div>
+              <div class="node-code">FAA + FCC + SDR</div>
+              <div class="node-desc">50-state rotorcraft &amp; Part 145 MROs</div>
             </div>
           </div>
 
@@ -818,8 +818,8 @@
         <div class="metric-label">Tracked Primary GL Limits</div>
       </div>
       <div>
-        <div class="metric-num" id="statAvTotal">272</div>
-        <div class="metric-label">CA Turbine &amp; Part 135 Operators</div>
+        <div class="metric-num" id="statAvTotal">6,831</div>
+        <div class="metric-label">U.S. Rotorcraft &amp; Part 145 MROs</div>
       </div>
       <div>
         <div class="metric-num">90–120d</div>
@@ -903,40 +903,40 @@
         </div>
       </div>
 
-      <!-- FLIP CARD 2: CALIFORNIA TURBINE & PART 135 ROTORCRAFT -->
+      <!-- FLIP CARD 2: U.S. ROTORCRAFT & PART 145 MROS -->
       <div class="flip-card" id="card-av">
         <div class="flip-inner">
           <!-- Front -->
           <div class="flip-face flip-front">
             <div>
               <div class="card-top-meta">
-                <span class="card-num">02 / AVIATION &amp; ROTORCRAFT</span>
-                <span class="status-chip chip-live">Live FAA / FCC Feed</span>
+                <span class="card-num">02 / AVIATION &amp; MRO</span>
+                <span class="status-chip chip-live">50-State FAA / SDR Feed</span>
               </div>
-              <h3 class="card-title">CA Turbine &amp; Part 135 Rotorcraft</h3>
+              <h3 class="card-title">U.S. Rotorcraft &amp; Part 145 MROs</h3>
               <p class="card-desc">
-                Mid-market California commercial helicopter fleets cross-matched across FAA Civil Aviation Registry airframes, Part 135 certificates, Restricted special-purpose missions, and FCC Part 87 licenses.
+                50-state mid-market turbine helicopter fleets and FAA Part 145 repair stations cross-matched across FAA Registry, Part 135, Restricted/SPM, FCC Part 87, and Service Difficulty Reports.
               </p>
               <div class="tag-list">
-                <span class="tag">Hull &amp; Rotor Liability</span>
+                <span class="tag">Hull &amp; Rotor</span>
+                <span class="tag">Part 145 MROs</span>
                 <span class="tag">Restricted / Fire</span>
-                <span class="tag">Part 135 Charter</span>
-                <span class="tag">FCC Part 87</span>
+                <span class="tag">SDR Triggers</span>
               </div>
             </div>
             <div>
               <div class="card-stat-box">
                 <div>
-                  <div class="mono" style="font-size:10px; color:var(--ink-muted);">VERIFIED FLEETS</div>
-                  <div class="mono" id="avCardPool" style="font-size:16px; font-weight:600; color:var(--seafoam); margin-top:2px;">Loading feed…</div>
+                  <div class="mono" style="font-size:10px; color:var(--ink-muted);">50-STATE UNIVERSE</div>
+                  <div class="mono" id="avCardPool" style="font-size:15px; font-weight:600; color:var(--seafoam); margin-top:2px;">2,841 Fleets &bull; 3,990 MROs</div>
                 </div>
                 <div style="text-align:right;">
-                  <div class="mono" style="font-size:10px; color:var(--ink-muted);">TURBINES + SPM</div>
-                  <div class="mono" id="avCardMeta" style="font-size:13px; color:#fff; margin-top:2px;">—</div>
+                  <div class="mono" style="font-size:10px; color:var(--ink-muted);">PT. 135 + SPM</div>
+                  <div class="mono" id="avCardMeta" style="font-size:13px; color:#fff; margin-top:2px;">534 Pt.135 &bull; 459 SPM</div>
                 </div>
               </div>
               <button class="flip-btn" onclick="toggleFlip('card-av')">
-                <span>Flip to Live CA Schedule</span>
+                <span>Flip to Live U.S. Schedule</span>
                 <span>&#8635;</span>
               </button>
             </div>
@@ -946,19 +946,19 @@
           <div class="flip-face flip-back">
             <div>
               <div class="card-top-meta">
-                <span class="mono" style="font-size:11px; color:var(--seafoam);">LIVE CA ROTORCRAFT (MASKED)</span>
+                <span class="mono" style="font-size:11px; color:var(--seafoam);">LIVE U.S. ROTORCRAFT (MASKED)</span>
                 <button class="flip-btn-back" onclick="toggleFlip('card-av')">&larr; Overview</button>
               </div>
               <div class="mini-filter-bar">
-                <button class="mini-pill active" onclick="filterMiniAv('all', this)">Top All</button>
+                <button class="mini-pill active" onclick="filterMiniAv('all', this)">Top U.S.</button>
                 <button class="mini-pill" onclick="filterMiniAv('p135', this)">Part 135</button>
                 <button class="mini-pill" onclick="filterMiniAv('spm', this)">Restricted / SPM</button>
               </div>
             </div>
             <div class="mini-list" id="miniAvList">
-              <div style="color:var(--ink-muted); font-size:12px; padding:20px 0; text-align:center;">Connecting to aviation ledger…</div>
+              <div style="color:var(--ink-muted); font-size:12px; padding:20px 0; text-align:center;">Connecting to 50-state aviation ledger…</div>
             </div>
-            <a href="https://aviation.searsmontrisk.com" class="btn-primary" style="width:100%;">Open Full Aviation Schedule &rarr;</a>
+            <a href="https://aviation.searsmontrisk.com" class="btn-primary" style="width:100%;">Open Full U.S. Aviation &amp; MRO Schedule &rarr;</a>
           </div>
         </div>
       </div>
@@ -1038,7 +1038,7 @@
   </div>
 </section>
 
-<!-- 02 / Methodology (Flightfox 3-column connected card) -->
+<!-- 02 / Methodology -->
 <section class="section" id="methodology">
   <div class="container">
     <div class="section-eyebrow">02 / Underwriting Intelligence Workflow</div>
@@ -1151,7 +1151,7 @@
   </div>
 </section>
 
-<!-- Bottom Gradient CTA (Accelerant inspired) -->
+<!-- Bottom Gradient CTA -->
 <section class="cta-gradient" id="distribution">
   <div class="container" style="max-width:720px;">
     <div class="section-eyebrow" style="color:var(--seafoam);">04 / Distribution &amp; Co-Brokerage</div>
@@ -1160,11 +1160,11 @@
       <span class="serif-italic">and forward-looking MGAs.</span>
     </h2>
     <p style="font-size:16px; color:rgba(244,246,250,0.85); line-height:1.65; margin:18px 0 32px;">
-      Inspect the live masked Washington or California schedules right now, or request a territory-exclusive dossier batch tailored to your carrier appointments and appetite.
+      Inspect the live masked Washington contractor or 50-state U.S. aviation &amp; MRO schedules right now, or request a territory-exclusive dossier batch tailored to your carrier appointments and appetite.
     </p>
     <div style="display:flex; justify-content:center; gap:14px; flex-wrap:wrap;">
       <a href="https://ledger.searsmontrisk.com" class="btn-primary">Launch WA Renewal Schedule &rarr;</a>
-      <a href="https://aviation.searsmontrisk.com" class="btn-ghost">Launch CA Aviation Schedule &nearr;</a>
+      <a href="https://aviation.searsmontrisk.com" class="btn-ghost">Launch U.S. Aviation &amp; MRO Schedule &nearr;</a>
     </div>
   </div>
 </section>
@@ -1191,8 +1191,8 @@ const SUPABASE_KEY = "sb_publishable_N3I24ZYALl-D7TQnj6MlXg_PQ4faA-4";
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const ES_REGEX = /(specialty|surp|lloyd|admiral|scottsdale|canopius|kinsale|crum|aspen|capitol|clear blue|obsidian|richmond|southlake|markel|ascot)/i;
 
-// --- CA AVIATION FEED ---
-const AV_API_URL = "https://ucoqsqxrofngqbpdwqgn.supabase.co/rest/v1/ca_aviation_teaser?select=*";
+// --- 50-STATE U.S. AVIATION FEED (TOP 60 PREVIEW) ---
+const AV_API_URL = "https://ucoqsqxrofngqbpdwqgn.supabase.co/rest/v1/us_aviation_teaser?select=*&order=turbine_count.desc,twin_count.desc,dossier_id.asc&limit=60";
 const AV_API_KEY = "sb_publishable_TjHh3y-C-KGaf0pIM6J97g_WA5g7LLD";
 
 let WA_MINI_ROWS = [];
@@ -1273,7 +1273,7 @@ async function loadWaPreview() {
   renderMiniWa(WA_MINI_ROWS);
 }
 
-// --- CA AVIATION PREVIEW ---
+// --- 50-STATE AVIATION PREVIEW ---
 function renderMiniAv(rows) {
   const box = document.getElementById("miniAvList");
   if (!rows.length) {
@@ -1291,7 +1291,7 @@ function renderMiniAv(rows) {
     return `
       <div class="mini-row">
         <div class="mini-row-top">
-          <span>${r.dossier_id} &bull; ${r.fleet_tier || "Turbine Fleet"}</span>
+          <span>${r.dossier_id} &bull; ${r.state || "US"}</span>
           <span style="color:var(--seafoam);">${r.turbine_count || 0} TURBINES${twinNote}</span>
         </div>
         <div class="mini-row-sub">
@@ -1325,20 +1325,10 @@ async function loadAvPreview() {
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
-
     AV_MINI_ROWS = data || [];
-    const totalTurbines = AV_MINI_ROWS.reduce((s, r) => s + (r.turbine_count || 0), 0);
-    const spmCount = AV_MINI_ROWS.filter(r => r.is_restricted).length;
-
-    const statMetric = document.getElementById("statAvTotal");
-    if (statMetric) statMetric.textContent = AV_MINI_ROWS.length.toLocaleString();
-    document.getElementById("avCardPool").textContent = `${AV_MINI_ROWS.length} CA Operators`;
-    document.getElementById("avCardMeta").textContent = `${totalTurbines} Turbines • ${spmCount} SPM`;
     renderMiniAv(AV_MINI_ROWS);
   } catch (err) {
     console.error("Aviation preview failed:", err);
-    document.getElementById("avCardPool").textContent = "272 CA Operators";
-    document.getElementById("avCardMeta").textContent = "FAA + FCC Pt. 87";
   }
 }
 
