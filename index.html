@@ -17,8 +17,8 @@
       --text: #F8FAFC;
       --text-muted: #94A3B8;
       --text-body: #CBD5E1;
-      --accent: #E8A88A;      /* Warm editorial peach/tan flourish */
-      --accent-soft: rgba(232, 168, 138, 0.12);
+      --accent: #E8A88A;
+      --accent-soft: rgba(232, 168, 138, 0.1);
       --green: #34D399;
     }
 
@@ -26,7 +26,7 @@
     html { scroll-behavior: smooth; background: var(--bg); }
     body {
       background:
-        radial-gradient(900px 480px at 78% -60px, rgba(37, 78, 138, 0.22), transparent 70%),
+        radial-gradient(900px 480px at 78% -60px, rgba(37, 78, 138, 0.2), transparent 70%),
         var(--bg);
       color: var(--text);
       font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -46,7 +46,7 @@
     /* === NAVBAR === */
     .nav-wrap {
       position: sticky; top: 0; z-index: 100;
-      background: rgba(11, 17, 30, 0.86);
+      background: rgba(11, 17, 30, 0.88);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
@@ -58,9 +58,7 @@
       display: inline-flex; align-items: center; gap: 10px;
       font-weight: 700; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase;
     }
-    .brand-mark {
-      width: 18px; height: 18px; display: inline-block;
-    }
+    .brand-mark { width: 18px; height: 18px; display: inline-block; }
     .nav-links {
       display: flex; align-items: center; gap: 28px;
       font-size: 13.5px; color: var(--text-muted); font-weight: 500;
@@ -74,12 +72,9 @@
       white-space: nowrap;
     }
     .nav-cta:hover { opacity: 0.9; transform: translateY(-1px); }
+    @media (max-width: 760px) { .nav-links { display: none; } }
 
-    @media (max-width: 720px) {
-      .nav-links { display: none; }
-    }
-
-    /* === LAYOUT CONTAINERS === */
+    /* === LAYOUT === */
     .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
     section { padding: 72px 0; border-bottom: 1px solid var(--border); }
     section:last-of-type { border-bottom: none; }
@@ -95,29 +90,17 @@
       margin-bottom: 14px;
     }
     .section-sub {
-      max-width: 660px; font-size: 15px; color: var(--text-muted); margin-bottom: 36px;
+      max-width: 660px; font-size: 15px; color: var(--text-muted); margin-bottom: 34px;
     }
 
     /* === HERO === */
-    .hero { padding: 84px 0 80px; }
+    .hero { padding: 80px 0 64px; border-bottom: none; }
     .hero-grid {
       display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 48px; align-items: center;
     }
     @media (max-width: 920px) {
-      .hero-grid { grid-template-columns: 1fr; gap: 40px; }
-      .hero { padding: 56px 0 64px; }
-    }
-
-    .hero-pill {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 6px 12px; border-radius: 999px;
-      background: var(--surface); border: 1px solid var(--border);
-      font-family: 'IBM Plex Mono', monospace; font-size: 11px;
-      letter-spacing: 0.1em; color: var(--accent); margin-bottom: 24px;
-    }
-    .dot-live {
-      width: 7px; height: 7px; border-radius: 50%; background: var(--green);
-      box-shadow: 0 0 8px rgba(52, 211, 153, 0.7);
+      .hero-grid { grid-template-columns: 1fr; gap: 36px; }
+      .hero { padding: 52px 0 48px; }
     }
 
     .hero h1 {
@@ -153,7 +136,7 @@
     }
     .engine-top {
       display: flex; align-items: center; justify-content: space-between;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .engine-label { font-size: 12.5px; color: var(--text-muted); font-weight: 500; }
     .sync-badge {
@@ -161,7 +144,7 @@
       color: var(--green); background: rgba(52, 211, 153, 0.1);
       border: 1px solid rgba(52, 211, 153, 0.3); padding: 3px 9px; border-radius: 999px;
     }
-    .engine-title { font-size: 16px; font-weight: 600; margin-bottom: 18px; }
+    .engine-title { font-size: 16px; font-weight: 600; margin-bottom: 16px; }
     .engine-flow {
       display: grid; grid-template-columns: 1.15fr auto 0.85fr; gap: 12px; align-items: center;
     }
@@ -192,7 +175,33 @@
     .engine-out-t { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
     .engine-out-d { font-size: 11.5px; color: var(--text-body); line-height: 1.45; }
 
-    /* === LIVE TERMINALS INDEX TABLE === */
+    /* === 4-STAT STRIP === */
+    .stats-strip {
+      padding: 0 0 64px;
+      border-bottom: 1px solid var(--border);
+    }
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 8px; overflow: hidden;
+    }
+    @media (max-width: 760px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+    .stat-cell {
+      padding: 22px 20px; text-align: center;
+      border-right: 1px solid var(--border);
+    }
+    .stat-cell:last-child { border-right: none; }
+    @media (max-width: 760px) {
+      .stat-cell:nth-child(2) { border-right: none; }
+      .stat-cell:nth-child(1), .stat-cell:nth-child(2) { border-bottom: 1px solid var(--border); }
+    }
+    .stat-num {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 28px; font-weight: 600; color: var(--text); letter-spacing: -0.02em;
+    }
+    .stat-label { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+
+    /* === LIVE TERMINALS TABLE === */
     .table-wrap {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: 8px; overflow-x: auto;
@@ -221,6 +230,9 @@
       color: var(--green); background: rgba(52, 211, 153, 0.1);
       border: 1px solid rgba(52, 211, 153, 0.3); padding: 3px 9px; border-radius: 4px;
     }
+    .dot-live {
+      width: 6px; height: 6px; border-radius: 50%; background: var(--green);
+    }
     .launch-btn {
       display: inline-block; padding: 8px 14px; border-radius: 5px;
       border: 1px solid var(--border-accent); color: var(--accent);
@@ -229,48 +241,101 @@
     }
     .launch-btn:hover { background: var(--accent); color: #0B111E; }
 
-    /* === 3 STATIC THESIS FLIP CARDS === */
-    .flip-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-    @media (max-width: 860px) { .flip-grid { grid-template-columns: 1fr; } }
-
-    .flip-card { perspective: 1000px; height: 240px; cursor: pointer; }
-    .flip-inner {
-      position: relative; width: 100%; height: 100%;
-      transition: transform 0.55s cubic-bezier(.2, .8, .2, 1);
-      transform-style: preserve-3d;
+    /* === $1 TRIAL + CO-BROKER FUNNEL BOX === */
+    .offer-box {
+      margin-top: 40px;
+      background: linear-gradient(180deg, rgba(24, 35, 56, 0.9), rgba(18, 27, 46, 0.95));
+      border: 1px solid var(--border-accent);
+      border-radius: 10px;
+      padding: 36px 32px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
     }
-    .flip-card:hover .flip-inner,
-    .flip-card:focus .flip-inner { transform: rotateY(180deg); }
+    @media (max-width: 640px) { .offer-box { padding: 26px 20px; } }
 
-    .flip-front, .flip-back {
-      position: absolute; inset: 0; backface-visibility: hidden;
+    .offer-head { text-align: center; max-width: 640px; margin: 0 auto 28px; }
+    .offer-pill {
+      display: inline-block;
+      font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--accent); background: var(--accent-soft);
+      border: 1px solid var(--border-accent);
+      padding: 4px 12px; border-radius: 999px; margin-bottom: 14px;
+    }
+    .offer-head h3 {
+      font-size: clamp(24px, 3vw, 32px); font-weight: 700;
+      letter-spacing: -0.02em; margin-bottom: 8px;
+    }
+    .offer-head p { font-size: 14.5px; color: var(--text-body); }
+
+    .offer-tiers {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 760px) { .offer-tiers { grid-template-columns: 1fr; } }
+
+    .tier-mini {
+      background: rgba(11, 17, 30, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 7px; padding: 18px 20px;
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .tier-mini.highlight { border-color: var(--border-accent); }
+    .tier-k {
+      font-family: 'IBM Plex Mono', monospace; font-size: 11px;
+      color: var(--accent); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+    }
+    .tier-v { font-size: 19px; font-weight: 700; color: var(--text); }
+    .tier-d { font-size: 12.5px; color: var(--text-muted); margin-top: 2px; }
+
+    .cobroker-bar {
+      background: rgba(11, 17, 30, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 8px; padding: 20px 24px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 24px; flex-wrap: wrap;
+    }
+    .cobroker-tag {
+      font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+      margin-bottom: 5px;
+    }
+    .cobroker-copy { font-size: 14px; color: var(--text-body); max-width: 660px; }
+    .cobroker-btn {
+      padding: 11px 20px; border-radius: 5px;
+      background: var(--accent); color: #0B111E;
+      font-size: 13.5px; font-weight: 700; white-space: nowrap;
+      transition: opacity 0.15s;
+    }
+    .cobroker-btn:hover { opacity: 0.9; }
+
+    /* === 3 STATIC ARCHITECTURE CARDS === */
+    .arch-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    @media (max-width: 860px) { .arch-grid { grid-template-columns: 1fr; } }
+
+    .arch-card {
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: 8px; padding: 24px; display: flex; flex-direction: column;
+      border-radius: 8px; padding: 26px;
+      display: flex; flex-direction: column;
+      transition: border-color 0.15s;
     }
-    .flip-back {
-      transform: rotateY(180deg);
-      background: var(--surface-elev); border-color: var(--border-accent);
-    }
+    .arch-card:hover { border-color: var(--border-accent); }
     .card-num {
       font-family: 'IBM Plex Mono', monospace; font-size: 10.5px;
       color: var(--accent); letter-spacing: 0.09em; margin-bottom: 12px;
     }
-    .flip-front h3 { font-size: 19px; font-weight: 600; margin-bottom: 10px; color: var(--text); }
-    .flip-front p, .flip-back p { font-size: 13.5px; line-height: 1.58; color: var(--text-body); }
-    .flip-hint {
-      margin-top: auto; font-family: 'IBM Plex Mono', monospace;
-      font-size: 11px; color: var(--accent); opacity: 0.9;
-    }
+    .arch-card h3 { font-size: 19px; font-weight: 600; margin-bottom: 10px; color: var(--text); }
+    .arch-card p { font-size: 13.5px; line-height: 1.62; color: var(--text-body); }
 
-    /* === ABOUT (CLEAN SINGLE COLUMN, NO CREDENTIALS BOX) === */
-    .about-body { max-width: 740px; }
-    .about-body p { font-size: 15.5px; color: var(--text-body); margin-bottom: 18px; line-height: 1.72; }
+    /* === ABOUT === */
+    .about-body { max-width: 740px; margin-top: 24px; }
+    .about-body p { font-size: 15.5px; color: var(--text-body); margin-bottom: 16px; line-height: 1.72; }
+    .about-body p:last-child { margin-bottom: 0; }
     .about-body strong { color: var(--text); font-weight: 600; }
 
     /* === FOOTER === */
     footer {
       border-top: 1px solid var(--border);
-      padding: 32px 0; font-size: 12.5px; color: var(--text-muted);
+      padding: 30px 0; font-size: 12.5px; color: var(--text-muted);
     }
     .footer-inner {
       display: flex; align-items: center; justify-content: space-between;
@@ -291,7 +356,8 @@
         Searsmont Risk
       </a>
       <div class="nav-links">
-        <a href="#terminals">Terminals</a>
+        <a href="#terminals">Live Terminals</a>
+        <a href="#access">Trial &amp; Co-Broker</a>
         <a href="#methodology">Methodology</a>
         <a href="#about">About</a>
       </div>
@@ -303,20 +369,16 @@
   <section class="hero">
     <div class="container hero-grid">
       <div>
-        <div class="hero-pill">
-          <span class="dot-live"></span>
-          SPECIALTY RISK INTELLIGENCE
-        </div>
         <h1>
           Specialty risk.<br />
           <span class="flourish">Mapped ahead of renewal.</span>
         </h1>
         <p class="hero-lead">
-          Searsmont Valley Management cross-links statutory insurance filings, public works registries, and federal fleet censuses to surface <strong>verified middle-market renewal windows</strong> 90 to 120 days before expiration.
+          Searsmont cross-links statutory insurance filings, public works registries, and federal fleet censuses to surface <strong>verified middle-market renewal windows</strong> 90 to 120 days before expiration.
         </p>
         <div class="hero-actions">
-          <a href="#terminals" class="btn-primary">Explore Live Terminals →</a>
-          <a href="#methodology" class="btn-ghost">How It Works</a>
+          <a href="#terminals" class="btn-primary">Browse Live Terminals →</a>
+          <a href="#methodology" class="btn-ghost">Underwriting Thesis</a>
         </div>
       </div>
 
@@ -342,179 +404,4 @@
               <div class="feed-k">FAA + FCC + SDR</div>
               <div class="feed-v">50-state rotorcraft &amp; Part 145 MROs</div>
             </div>
-            <div class="feed-item">
-              <div class="feed-k">TX TDLR SPECIALTY E&amp;S</div>
-              <div class="feed-v">Elevator, water well, auto &amp; sign</div>
-            </div>
-          </div>
-          <div class="engine-arrow">→</div>
-          <div class="engine-out">
-            <div class="engine-out-k">SEARSMONT ENGINE</div>
-            <div class="engine-out-t">Account Brief</div>
-            <div class="engine-out-d">Deduplicated principal, incumbent paper, active distress clocks &amp; call wedge</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- LIVE TERMINALS -->
-  <section id="terminals">
-    <div class="container">
-      <div class="eyebrow">01 / LIVE INTELLIGENCE TERMINALS</div>
-      <h2 class="section-h2">
-        Active markets &amp; <span class="flourish">live schedules.</span>
-      </h2>
-      <p class="section-sub">
-        Browse masked renewal and exposure schedules free. Broker and MGA seats unlock full principal contacts, Hunting Cards, and filtered CSV exports.
-      </p>
-
-      <div class="table-wrap">
-        <table class="term-table">
-          <thead>
-            <tr>
-              <th>Terminal</th>
-              <th>Coverage</th>
-              <th>Core Signals</th>
-              <th>Status</th>
-              <th style="text-align:right;">Access</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>
-                <div class="t-name">WA Commercial Contractors</div>
-                <div class="t-sub">ledger.searsmontrisk.com</div>
-              </td>
-              <td class="t-cov">11,800+ Renewals (WA)</td>
-              <td>L&amp;I GL &amp; Bonds, Public Works, FMCSA, WA DOSH</td>
-              <td><span class="status-live"><span class="dot-live"></span>LIVE</span></td>
-              <td style="text-align:right;">
-                <a href="https://ledger.searsmontrisk.com" class="launch-btn">Launch Ledger →</a>
-              </td>
-            </tr>
-            <tr>
-              <td>
-                <div class="t-name">US Aviation &amp; Part 145 MRO</div>
-                <div class="t-sub">aviation.searsmontrisk.com</div>
-              </td>
-              <td class="t-cov">6,800+ Operators &amp; MROs (US)</td>
-              <td>FAA Turbine Rotorcraft, Part 145, FCC ULS, SDRs</td>
-              <td><span class="status-live"><span class="dot-live"></span>LIVE</span></td>
-              <td style="text-align:right;">
-                <a href="https://aviation.searsmontrisk.com" class="launch-btn">Launch Aviation →</a>
-              </td>
-            </tr>
-            <tr>
-              <td>
-                <div class="t-name">TX Specialty E&amp;S</div>
-                <div class="t-sub">texas.searsmontrisk.com</div>
-              </td>
-              <td class="t-cov">3,500+ Licenses (TX)</td>
-              <td>TDLR Elevator, Water Well, Auto Recyclers, Sign</td>
-              <td><span class="status-live"><span class="dot-live"></span>LIVE</span></td>
-              <td style="text-align:right;">
-                <a href="https://texas.searsmontrisk.com" class="launch-btn">Launch Texas →</a>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- METHODOLOGY (3 STATIC FLIP CARDS) -->
-  <section id="methodology">
-    <div class="container">
-      <div class="eyebrow">02 / UNDERWRITING ARCHITECTURE</div>
-      <h2 class="section-h2">
-        Built for producers who hunt, <span class="flourish">not list-buyers.</span>
-      </h2>
-      <p class="section-sub">
-        Hover any card to see how Searsmont turns raw regulatory filings into winnable commercial submissions.
-      </p>
-
-      <div class="flip-grid">
-        <div class="flip-card" tabindex="0">
-          <div class="flip-inner">
-            <div class="flip-front">
-              <div class="card-num">01 // SIGNAL</div>
-              <h3>Multi-Clock Triggers</h3>
-              <p>We layer policy X-dates against live safety, fleet, and regulatory distress signals.</p>
-              <span class="flip-hint">Hover to inspect →</span>
-            </div>
-            <div class="flip-back">
-              <div class="card-num">01 // EXECUTION</div>
-              <p>Stop cold-calling 120 days out with nothing to say. Searsmont cross-references state policy filings with FMCSA crashes/OOS shutdowns, WA DOSH reactive inspections, and FAA Service Difficulty Reports so you lead with an undeniable underwriting wedge.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="flip-card" tabindex="0">
-          <div class="flip-inner">
-            <div class="flip-front">
-              <div class="card-num">02 // COVERAGE</div>
-              <h3>Blind-Spot Markets</h3>
-              <p>High-premium territories and E&amp;S niches that national X-date aggregators miss.</p>
-              <span class="flip-hint">Hover to inspect →</span>
-            </div>
-            <div class="flip-back">
-              <div class="card-num">02 // EXECUTION</div>
-              <p>Legacy data vendors rely on workers' comp filings—leaving monopolistic state-fund territories like Washington, specialty Texas TDLR E&amp;S classes, and Part 145 aviation MROs completely dark. We build directly off primary regulatory ledgers.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="flip-card" tabindex="0">
-          <div class="flip-inner">
-            <div class="flip-front">
-              <div class="card-num">03 // WORKFLOW</div>
-              <h3>Broker-Ready Execution</h3>
-              <p>Unmasked principals, dynamic Hunting Cards, and instant territory exports.</p>
-              <span class="flip-hint">Hover to inspect →</span>
-            </div>
-            <div class="flip-back">
-              <div class="card-num">03 // EXECUTION</div>
-              <p>Browse live masked schedules free, then unlock exact target accounts with rolling monthly credits—or license an entire state territory for your MGA desk with uncapped CSV exports and automated pre-call briefs.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ABOUT -->
-  <section id="about">
-    <div class="container">
-      <div class="eyebrow">03 / ABOUT THE DESK</div>
-      <h2 class="section-h2">
-        Built from the account management desk,<br />
-        <span class="flourish">not a software pitch deck.</span>
-      </h2>
-
-      <div class="about-body" style="margin-top: 28px;">
-        <p>
-          Searsmont Risk grew out of a bottleneck anyone who has worked at a small independent agency knows well. Managing commercial P&amp;C accounts meant being buried in day-to-day service work—and every time a tough requote or new submission landed on the desk, the best underwriting edge never came from overpriced x-date software. It came from digging into public registries to see what an operation was actually running.
-        </p>
-        <p>
-          Cold calling off generic lists was hit-or-miss, enterprise lead platforms weren't in the budget, and between servicing a book there was never time to build a real outbound workflow. After stepping away from the agency side to work in military geospatial engineering, the mapping and data-pipeline skills transferred straight back to commercial insurance.
-        </p>
-        <p>
-          Today, <strong>Searsmont Valley Management, LLC</strong> cross-links primary state and federal filings—WA L&amp;I, FMCSA/USDOT, FAA registries, FCC licenses, and Texas TDLR records—into clean, pre-renewal schedules so specialty brokers and MGAs can spend less time hunting and more time quoting winnable accounts.
-        </p>
-      </div>
-    </div>
-  </section>
-  
- <!-- FOOTER -->
-  <footer>
-    <div class="container footer-inner">
-      <div><strong>Searsmont Risk</strong> — A Division of Searsmont Valley Management LLC</div>
-      <div class="mono">
-        <a href="mailto:searsmontrisk@gmail.com">searsmontrisk@gmail.com</a>
-      </div>
-    </div>
-  </footer>
-
-</body>
-</html>
+            <div
