@@ -1,1483 +1,520 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>Searsmont Risk — Commercial &amp; Specialty Risk Intelligence</title>
-<meta name="description" content="Multi-source commercial insurance intelligence, statutory renewal schedules, and specialty risk distribution across construction, fleet, aviation, and fine art." />
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<style>
-  @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
-.sr-section {
-  max-width: 1140px; margin: 56px auto; padding: 0 20px;
-  font-family: 'IBM Plex Sans', sans-serif; color: #F1F5F9;
-}
-.sr-section-head { margin-bottom: 24px; }
-.sr-eyebrow {
-  font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.14em;
-  color: #D5B893; text-transform: uppercase; margin-bottom: 6px; font-weight: 600;
-}
-.sr-h2 { font-size: 24px; font-weight: 600; margin: 0; color: #F8FAFC; }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Searsmont Risk — Specialty Risk Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,500;1,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0B111E;
+      --surface: #121B2E;
+      --surface-elev: #182338;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-accent: rgba(232, 168, 138, 0.45);
+      --text: #F8FAFC;
+      --text-muted: #94A3B8;
+      --text-body: #CBD5E1;
+      --accent: #E8A88A;      /* Warm editorial peach/tan flourish */
+      --accent-soft: rgba(232, 168, 138, 0.12);
+      --green: #34D399;
+    }
 
-/* 3 Static Flip Cards */
-.sr-flip-grid {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
-}
-@media (max-width: 820px) { .sr-flip-grid { grid-template-columns: 1fr; } }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--bg); }
+    body {
+      background:
+        radial-gradient(900px 480px at 78% -60px, rgba(37, 78, 138, 0.22), transparent 70%),
+        var(--bg);
+      color: var(--text);
+      font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
 
-.sr-flip-card { perspective: 1000px; height: 220px; cursor: pointer; }
-.sr-flip-inner {
-  position: relative; width: 100%; height: 100%;
-  transition: transform 0.55s cubic-bezier(.2,.8,.2,1);
-  transform-style: preserve-3d;
-}
-.sr-flip-card:hover .sr-flip-inner,
-.sr-flip-card:focus .sr-flip-inner { transform: rotateY(180deg); }
+    a { color: inherit; text-decoration: none; }
+    .mono { font-family: 'IBM Plex Mono', monospace; }
+    .flourish {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-weight: 500;
+      color: var(--accent);
+    }
 
-.sr-flip-front, .sr-flip-back {
-  position: absolute; inset: 0; backface-visibility: hidden;
-  background: #141D2E; border: 1px solid rgba(97, 120, 145, 0.35);
-  border-radius: 6px; padding: 22px; display: flex; flex-direction: column;
-  box-sizing: border-box;
-}
-.sr-flip-back {
-  transform: rotateY(180deg);
-  background: #1B263B; border-color: rgba(213, 184, 147, 0.55);
-}
-.sr-card-num {
-  font-family: 'IBM Plex Mono', monospace; font-size: 10.5px;
-  color: #D5B893; letter-spacing: 0.08em; margin-bottom: 10px;
-}
-.sr-flip-front h3 { margin: 0 0 8px 0; font-size: 18px; color: #F8FAFC; }
-.sr-flip-front p, .sr-flip-back p {
-  margin: 0; font-size: 13px; line-height: 1.55; color: #CBD5E1;
-}
-.sr-flip-hint {
-  margin-top: auto; font-family: 'IBM Plex Mono', monospace;
-  font-size: 11px; color: #D5B893; opacity: 0.85;
-}
+    /* === NAVBAR === */
+    .nav-wrap {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(11, 17, 30, 0.86);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      max-width: 1140px; margin: 0 auto; padding: 14px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-weight: 700; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase;
+    }
+    .brand-mark {
+      width: 18px; height: 18px; display: inline-block;
+    }
+    .nav-links {
+      display: flex; align-items: center; gap: 28px;
+      font-size: 13.5px; color: var(--text-muted); font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      padding: 8px 16px; border-radius: 5px;
+      background: var(--accent); color: #0B111E;
+      font-size: 13px; font-weight: 600;
+      transition: opacity 0.15s, transform 0.15s;
+      white-space: nowrap;
+    }
+    .nav-cta:hover { opacity: 0.9; transform: translateY(-1px); }
 
-/* Live Terminals Table */
-.sr-table-wrap {
-  background: #141D2E; border: 1px solid rgba(97, 120, 145, 0.35);
-  border-radius: 6px; overflow-x: auto;
-}
-.sr-term-table {
-  width: 100%; border-collapse: collapse; text-align: left; font-size: 13px;
-}
-.sr-term-table th {
-  font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.08em;
-  text-transform: uppercase; color: #94A3B8; padding: 13px 16px;
-  border-bottom: 1px solid rgba(97, 120, 145, 0.3); background: #0F172A;
-}
-.sr-term-table td {
-  padding: 15px 16px; border-bottom: 1px solid rgba(97, 120, 145, 0.18);
-  color: #E2E8F0; vertical-align: middle;
-}
-.sr-term-table tr:last-child td { border-bottom: none; }
-.sr-term-table tbody tr:hover { background: rgba(27, 38, 59, 0.65); }
+    @media (max-width: 720px) {
+      .nav-links { display: none; }
+    }
 
-.sr-t-name { font-weight: 600; color: #F8FAFC; font-size: 14px; }
-.sr-t-sub { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #94A3B8; margin-top: 2px; }
-.sr-mono { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #CBD5E1; }
+    /* === LAYOUT CONTAINERS === */
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+    section { padding: 72px 0; border-bottom: 1px solid var(--border); }
+    section:last-of-type { border-bottom: none; }
 
-.sr-status-live {
-  display: inline-flex; align-items: center; gap: 6px;
-  font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600;
-  color: #34D399; background: rgba(52, 211, 153, 0.12);
-  border: 1px solid rgba(52, 211, 153, 0.35); padding: 3px 8px; border-radius: 3px;
-}
-.sr-dot { width: 6px; height: 6px; border-radius: 50%; background: #34D399; }
+    .eyebrow {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--accent); font-weight: 600; margin-bottom: 12px;
+    }
+    .section-h2 {
+      font-size: clamp(28px, 3.6vw, 40px);
+      font-weight: 700; line-height: 1.15; letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+    .section-sub {
+      max-width: 660px; font-size: 15px; color: var(--text-muted); margin-bottom: 36px;
+    }
 
-.sr-launch-btn {
-  display: inline-block; padding: 7px 13px; border-radius: 4px;
-  background: transparent; color: #D5B893; border: 1px solid rgba(213, 184, 147, 0.5);
-  font-size: 12px; font-weight: 600; text-decoration: none; white-space: nowrap;
-  transition: all .15s;
-}
-.sr-launch-btn:hover { background: #D5B893; color: #141D2E; }
-  :root {
-    --bg: #0D0F12;
-    --bg-elevated: #14171D;
-    --bg-card: #161A22;
-    --navy-deep: #071329;
-    --cobalt: #1E40AF;
-    --azure: #2563EB;
-    --seafoam: #2DD4BF;
-    --terracotta: #E2583E;
-    --peach: #F2A694;
-    --ink: #F4F6FA;
-    --ink-muted: #9AA4B5;
-    --ink-dim: #647084;
-    --border: rgba(255, 255, 255, 0.09);
-    --border-strong: rgba(255, 255, 255, 0.18);
-    color-scheme: dark;
-  }
+    /* === HERO === */
+    .hero { padding: 84px 0 80px; }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 48px; align-items: center;
+    }
+    @media (max-width: 920px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+      .hero { padding: 56px 0 64px; }
+    }
 
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
-  }
-  .mono { font-family: 'IBM Plex Mono', monospace; }
-  .serif-italic { font-family: 'Fraunces', serif; font-style: italic; font-weight: 400; }
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 12px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--border);
+      font-family: 'IBM Plex Mono', monospace; font-size: 11px;
+      letter-spacing: 0.1em; color: var(--accent); margin-bottom: 24px;
+    }
+    .dot-live {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--green);
+      box-shadow: 0 0 8px rgba(52, 211, 153, 0.7);
+    }
 
-  /* Floating Glass Pill Nav (Accelerant inspired) */
-  .nav-wrap {
-    position: fixed;
-    top: 18px;
-    left: 0;
-    right: 0;
-    z-index: 100;
-    padding: 0 24px;
-    pointer-events: none;
-  }
-  .nav-pill {
-    max-width: 1180px;
-    margin: 0 auto;
-    padding: 12px 22px;
-    border-radius: 14px;
-    background: rgba(13, 18, 30, 0.72);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.13);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    pointer-events: auto;
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
-  }
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    text-decoration: none;
-    color: var(--ink);
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    font-size: 14px;
-    text-transform: uppercase;
-  }
-  .nav-links {
-    display: flex;
-    align-items: center;
-    gap: 26px;
-  }
-  .nav-links a {
-    color: var(--ink-muted);
-    text-decoration: none;
-    font-size: 13.5px;
-    font-weight: 500;
-    transition: color 0.15s;
-  }
-  .nav-links a:hover { color: #fff; }
-  .nav-actions {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .btn-ghost {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    padding: 8px 14px;
-    border-radius: 8px;
-    border: 1px solid var(--border-strong);
-    background: rgba(255, 255, 255, 0.04);
-    color: var(--ink);
-    text-decoration: none;
-    font-size: 13px;
-    font-weight: 500;
-    transition: all 0.15s;
-  }
-  .btn-ghost:hover { background: rgba(255, 255, 255, 0.1); border-color: rgba(255,255,255,0.3); }
-  .btn-primary {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    padding: 9px 16px;
-    border-radius: 8px;
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    background: var(--azure);
-    color: #fff;
-    text-decoration: none;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.15s;
-  }
-  .btn-primary:hover { background: #1D4ED8; transform: translateY(-1px); }
-  .btn-terra {
-    background: var(--terracotta);
-    border-color: rgba(255,255,255,0.18);
-  }
-  .btn-terra:hover { background: #C94830; }
+    .hero h1 {
+      font-size: clamp(40px, 5.2vw, 60px);
+      font-weight: 700; line-height: 1.06; letter-spacing: -0.025em;
+      margin-bottom: 22px;
+    }
+    .hero-lead {
+      font-size: 16.5px; color: var(--text-body); max-width: 520px; margin-bottom: 30px;
+    }
+    .hero-lead strong { color: var(--text); font-weight: 600; }
 
-  /* Hero with Accelerant Cobalt-to-Seafoam Light Sweep */
-  .hero {
-    position: relative;
-    padding: 156px 24px 104px;
-    background:
-      radial-gradient(110% 85% at 88% 12%, rgba(45, 212, 191, 0.36) 0%, rgba(37, 99, 235, 0.58) 38%, rgba(14, 27, 66, 0.92) 74%, var(--bg) 100%),
-      linear-gradient(135deg, #091534 0%, #17368A 52%, #0D0F12 100%);
-    border-bottom: 1px solid var(--border);
-    overflow: hidden;
-  }
-  .hero::before {
-    content: "";
-    position: absolute;
-    inset: -20% -10% auto auto;
-    width: 68%;
-    height: 140%;
-    background: linear-gradient(115deg, transparent 22%, rgba(96, 165, 250, 0.22) 48%, rgba(45, 212, 191, 0.28) 64%, transparent 82%);
-    transform: rotate(-14deg);
-    pointer-events: none;
-  }
-  .container {
-    max-width: 1180px;
-    margin: 0 auto;
-    position: relative;
-    z-index: 2;
-  }
-  .hero-grid {
-    display: grid;
-    grid-template-columns: 1.15fr 0.95fr;
-    gap: 48px;
-    align-items: center;
-  }
-  .eyebrow-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 6px 14px;
-    border-radius: 999px;
-    background: rgba(10, 14, 24, 0.65);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--peach);
-    margin-bottom: 22px;
-  }
-  .dot-live {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--seafoam);
-    box-shadow: 0 0 10px var(--seafoam);
-  }
-  h1 {
-    margin: 0;
-    font-size: clamp(40px, 5.2vw, 64px);
-    line-height: 1.05;
-    letter-spacing: -0.03em;
-    font-weight: 700;
-  }
-  h1 .serif-italic {
-    display: block;
-    color: var(--peach);
-    font-size: clamp(42px, 5.4vw, 66px);
-    margin-top: 4px;
-  }
-  .hero-sub {
-    margin: 24px 0 32px;
-    font-size: 17px;
-    line-height: 1.65;
-    color: rgba(244, 246, 250, 0.84);
-    max-width: 540px;
-  }
-  .hero-sub strong {
-    color: #fff;
-    background: rgba(255, 255, 255, 0.12);
-    padding: 1px 6px;
-    border-radius: 4px;
-    font-weight: 600;
-  }
-  .hero-cta-row {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    flex-wrap: wrap;
-  }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn-primary {
+      padding: 11px 20px; border-radius: 5px;
+      background: var(--accent); color: #0B111E;
+      font-size: 13.5px; font-weight: 600; transition: opacity 0.15s;
+    }
+    .btn-primary:hover { opacity: 0.9; }
+    .btn-ghost {
+      padding: 11px 20px; border-radius: 5px;
+      background: var(--surface); color: var(--text);
+      border: 1px solid var(--border); font-size: 13.5px; font-weight: 500;
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
 
-  /* Flightfox-inspired Node Schematic Card in Hero */
-  .schematic-card {
-    background: rgba(9, 16, 32, 0.82);
-    backdrop-filter: blur(18px);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 16px;
-    padding: 24px;
-    box-shadow: 0 28px 60px rgba(0, 0, 0, 0.55);
-  }
-  .schematic-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 10px 14px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid var(--border);
-    margin-bottom: 20px;
-    font-size: 12.5px;
-  }
-  .badge-247 {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 10.5px;
-    padding: 3px 9px;
-    border-radius: 999px;
-    background: rgba(45, 212, 191, 0.16);
-    color: var(--seafoam);
-    border: 1px solid rgba(45, 212, 191, 0.35);
-  }
-  .node-row {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    gap: 12px;
-    align-items: center;
-    margin-top: 16px;
-  }
-  .node-col { display: flex; flex-direction: column; gap: 10px; }
-  .node-box {
-    padding: 10px 12px;
-    border-radius: 9px;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid var(--border-strong);
-  }
-  .node-code {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 11.5px;
-    font-weight: 500;
-    color: #fff;
-  }
-  .node-desc {
-    font-size: 11px;
-    color: var(--ink-muted);
-    margin-top: 2px;
-  }
-  .node-hub {
-    padding: 14px;
-    border-radius: 12px;
-    background: linear-gradient(145deg, rgba(37, 99, 235, 0.24), rgba(45, 212, 191, 0.12));
-    border: 1px solid rgba(96, 165, 250, 0.45);
-    text-align: center;
-  }
+    /* Hero Engine Diagram */
+    .engine-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 24px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+    }
+    .engine-top {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .engine-label { font-size: 12.5px; color: var(--text-muted); font-weight: 500; }
+    .sync-badge {
+      font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.08em;
+      color: var(--green); background: rgba(52, 211, 153, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.3); padding: 3px 9px; border-radius: 999px;
+    }
+    .engine-title { font-size: 16px; font-weight: 600; margin-bottom: 18px; }
+    .engine-flow {
+      display: grid; grid-template-columns: 1.15fr auto 0.85fr; gap: 12px; align-items: center;
+    }
+    @media (max-width: 540px) {
+      .engine-flow { grid-template-columns: 1fr; }
+      .engine-arrow { display: none; }
+    }
+    .feed-stack { display: flex; flex-direction: column; gap: 9px; }
+    .feed-item {
+      background: rgba(11, 17, 30, 0.65); border: 1px solid var(--border);
+      border-radius: 6px; padding: 10px 12px;
+    }
+    .feed-k {
+      font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; font-weight: 600;
+      color: var(--text); letter-spacing: 0.05em;
+    }
+    .feed-v { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
+    .engine-arrow { color: var(--accent); font-family: 'IBM Plex Mono', monospace; font-size: 14px; }
+    .engine-out {
+      background: rgba(232, 168, 138, 0.07);
+      border: 1px solid var(--border-accent);
+      border-radius: 8px; padding: 18px 14px; text-align: center;
+    }
+    .engine-out-k {
+      font-family: 'IBM Plex Mono', monospace; font-size: 10px;
+      letter-spacing: 0.1em; color: var(--accent); margin-bottom: 6px;
+    }
+    .engine-out-t { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+    .engine-out-d { font-size: 11.5px; color: var(--text-body); line-height: 1.45; }
 
-  /* Institutional Metrics Strip */
-  .metrics-band {
-    background: var(--bg-elevated);
-    border-bottom: 1px solid var(--border);
-    padding: 44px 24px;
-  }
-  .metrics-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 24px;
-    text-align: center;
-  }
-  .metric-num {
-    font-size: clamp(30px, 3.6vw, 44px);
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    color: #93C5FD;
-  }
-  .metric-label {
-    font-size: 13px;
-    color: var(--ink-muted);
-    margin-top: 6px;
-  }
+    /* === LIVE TERMINALS INDEX TABLE === */
+    .table-wrap {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 8px; overflow-x: auto;
+    }
+    .term-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13.5px; }
+    .term-table th {
+      font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.09em;
+      text-transform: uppercase; color: var(--text-muted);
+      padding: 14px 18px; border-bottom: 1px solid var(--border);
+      background: rgba(11, 17, 30, 0.55);
+    }
+    .term-table td {
+      padding: 18px; border-bottom: 1px solid var(--border);
+      color: var(--text-body); vertical-align: middle;
+    }
+    .term-table tbody tr:last-child td { border-bottom: none; }
+    .term-table tbody tr:hover { background: var(--surface-elev); }
 
-  /* Section Headers */
-  .section {
-    padding: 96px 24px;
-    border-bottom: 1px solid var(--border);
-  }
-  .section-eyebrow {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--terracotta);
-    margin-bottom: 12px;
-  }
-  h2 {
-    margin: 0;
-    font-size: clamp(30px, 3.8vw, 44px);
-    line-height: 1.12;
-    letter-spacing: -0.025em;
-    font-weight: 700;
-  }
-  h2 .serif-italic {
-    display: block;
-    color: var(--peach);
-    margin-top: 2px;
-  }
-  .section-lead {
-    margin: 16px 0 0;
-    font-size: 16px;
-    line-height: 1.65;
-    color: var(--ink-muted);
-    max-width: 620px;
-  }
+    .t-name { font-weight: 600; color: var(--text); font-size: 14.5px; }
+    .t-sub { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+    .t-cov { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--text); }
 
-  /* 3D FLIPBOARD PRACTICE CARDS */
-  .flip-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-    margin-top: 48px;
-  }
-  .flip-card {
-    perspective: 1600px;
-    height: 520px;
-  }
-  .flip-inner {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
-    transform-style: preserve-3d;
-  }
-  .flip-card.flipped .flip-inner {
-    transform: rotateY(180deg);
-  }
-  .flip-face {
-    position: absolute;
-    inset: 0;
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
-    border-radius: 16px;
-    border: 1px solid var(--border-strong);
-    background: var(--bg-card);
-    padding: 28px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.38);
-  }
-  .flip-front {
-    background: linear-gradient(180deg, rgba(255,255,255,0.03) 0%, rgba(13,18,30,0.95) 100%);
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-    transition: opacity 0.25s ease, visibility 0.25s ease;
-  }
-  .flip-back {
-    transform: rotateY(180deg);
-    background: #0B111E;
-    border-color: rgba(96, 165, 250, 0.38);
-    padding: 22px;
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transition: opacity 0.25s ease, visibility 0.25s ease;
-  }
-  .flip-card.flipped .flip-front {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-  }
-  .flip-card.flipped .flip-back {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-  }
-  .card-top-meta {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-  }
-  .card-num {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 11px;
-    color: var(--terracotta);
-  }
-  .status-chip {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 10px;
-    padding: 3px 8px;
-    border-radius: 999px;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-  }
-  .chip-live {
-    background: rgba(45, 212, 191, 0.14);
-    color: var(--seafoam);
-    border: 1px solid rgba(45, 212, 191, 0.3);
-  }
-  .chip-staged {
-    background: rgba(147, 197, 253, 0.12);
-    color: #93C5FD;
-    border: 1px solid rgba(147, 197, 253, 0.28);
-  }
-  .card-title {
-    margin: 18px 0 10px;
-    font-size: 22px;
-    font-weight: 700;
-    line-height: 1.2;
-    letter-spacing: -0.02em;
-  }
-  .card-desc {
-    font-size: 14px;
-    line-height: 1.6;
-    color: var(--ink-muted);
-    margin: 0 0 18px;
-  }
-  .tag-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-bottom: 18px;
-  }
-  .tag {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 10.5px;
-    padding: 4px 8px;
-    border-radius: 6px;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid var(--border);
-    color: var(--ink-muted);
-  }
-  .card-stat-box {
-    padding: 12px 14px;
-    border-radius: 10px;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid var(--border);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 16px;
-  }
-  .flip-btn {
-    width: 100%;
-    padding: 11px 14px;
-    border-radius: 9px;
-    border: 1px solid var(--border-strong);
-    background: rgba(255, 255, 255, 0.06);
-    color: #fff;
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    transition: all 0.15s;
-  }
-  .flip-btn:hover {
-    background: var(--azure);
-    border-color: var(--azure);
-  }
-  .flip-btn-back {
-    padding: 6px 10px;
-    border-radius: 6px;
-    border: 1px solid var(--border-strong);
-    background: rgba(255, 255, 255, 0.05);
-    color: var(--ink-muted);
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 11px;
-    cursor: pointer;
-  }
-  .flip-btn-back:hover { color: #fff; background: rgba(255,255,255,0.12); }
+    .status-live {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; font-weight: 600;
+      color: var(--green); background: rgba(52, 211, 153, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.3); padding: 3px 9px; border-radius: 4px;
+    }
+    .launch-btn {
+      display: inline-block; padding: 8px 14px; border-radius: 5px;
+      border: 1px solid var(--border-accent); color: var(--accent);
+      font-size: 12.5px; font-weight: 600; white-space: nowrap;
+      transition: background 0.15s, color 0.15s;
+    }
+    .launch-btn:hover { background: var(--accent); color: #0B111E; }
 
-  /* Back-Face Mini Ledger Table */
-  .mini-filter-bar {
-    display: flex;
-    gap: 6px;
-    margin: 10px 0;
-  }
-  .mini-pill {
-    padding: 4px 9px;
-    border-radius: 6px;
-    border: 1px solid var(--border);
-    background: rgba(255, 255, 255, 0.03);
-    color: var(--ink-muted);
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 10.5px;
-    cursor: pointer;
-  }
-  .mini-pill.active {
-    background: rgba(45, 212, 191, 0.16);
-    border-color: var(--seafoam);
-    color: var(--seafoam);
-  }
-  .mini-list {
-    flex: 1;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    margin: 6px 0 12px;
-    padding-right: 2px;
-  }
-  .mini-row {
-    padding: 10px 12px;
-    border-radius: 8px;
-    background: rgba(255, 255, 255, 0.035);
-    border: 1px solid var(--border);
-    font-size: 12px;
-  }
-  .mini-row-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 6px;
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 11px;
-    color: #fff;
-  }
-  .mini-row-sub {
-    color: var(--ink-muted);
-    font-size: 11px;
-    margin-top: 4px;
-    display: flex;
-    justify-content: space-between;
-    gap: 6px;
-  }
+    /* === 3 STATIC THESIS FLIP CARDS === */
+    .flip-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    @media (max-width: 860px) { .flip-grid { grid-template-columns: 1fr; } }
 
-  /* Flightfox 3-Column Connected Process Box */
-  .process-shell {
-    margin-top: 48px;
-    border: 1px solid var(--border-strong);
-    border-radius: 16px;
-    background: var(--bg-card);
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    overflow: hidden;
-  }
-  .process-col {
-    padding: 32px 28px;
-    border-right: 1px solid var(--border);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-  }
-  .process-col:last-child { border-right: none; }
-  .process-icon {
-    width: 38px;
-    height: 38px;
-    border-radius: 9px;
-    border: 1px solid rgba(226, 88, 62, 0.35);
-    background: rgba(226, 88, 62, 0.1);
-    color: var(--terracotta);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 13px;
-  }
-  .process-col h3 {
-    margin: 22px 0 10px;
-    font-size: 20px;
-    font-weight: 700;
-  }
-  .process-col p {
-    margin: 0 0 22px;
-    font-size: 14px;
-    line-height: 1.6;
-    color: var(--ink-muted);
-  }
-  .check-list {
-    border-top: 1px solid var(--border);
-    padding-top: 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-    font-size: 13px;
-    color: var(--ink-muted);
-  }
-  .check-list span::before {
-    content: "✓ ";
-    color: var(--terracotta);
-    font-weight: 700;
-    margin-right: 4px;
-  }
+    .flip-card { perspective: 1000px; height: 240px; cursor: pointer; }
+    .flip-inner {
+      position: relative; width: 100%; height: 100%;
+      transition: transform 0.55s cubic-bezier(.2, .8, .2, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card:hover .flip-inner,
+    .flip-card:focus .flip-inner { transform: rotateY(180deg); }
 
-  /* About Section */
-  .about-grid {
-    display: grid;
-    grid-template-columns: 1.35fr 0.85fr;
-    gap: 44px;
-    align-items: start;
-    margin-top: 36px;
-  }
-  .about-prose p {
-    margin: 0 0 18px;
-    font-size: 15.5px;
-    line-height: 1.72;
-    color: var(--ink-muted);
-  }
-  .about-prose p:last-child { margin-bottom: 0; }
-  .about-prose strong { color: var(--ink); font-weight: 600; }
-  .about-prose a {
-    color: var(--seafoam);
-    text-decoration: none;
-    border-bottom: 1px solid rgba(45, 212, 191, 0.35);
-    transition: border-color 0.15s;
-  }
-  .about-prose a:hover { border-color: var(--seafoam); }
+    .flip-front, .flip-back {
+      position: absolute; inset: 0; backface-visibility: hidden;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 8px; padding: 24px; display: flex; flex-direction: column;
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+      background: var(--surface-elev); border-color: var(--border-accent);
+    }
+    .card-num {
+      font-family: 'IBM Plex Mono', monospace; font-size: 10.5px;
+      color: var(--accent); letter-spacing: 0.09em; margin-bottom: 12px;
+    }
+    .flip-front h3 { font-size: 19px; font-weight: 600; margin-bottom: 10px; color: var(--text); }
+    .flip-front p, .flip-back p { font-size: 13.5px; line-height: 1.58; color: var(--text-body); }
+    .flip-hint {
+      margin-top: auto; font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px; color: var(--accent); opacity: 0.9;
+    }
 
-  .about-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border-strong);
-    border-radius: 16px;
-    padding: 26px;
-    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.32);
-  }
-  .about-meta-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 11px 0;
-    border-bottom: 1px solid var(--border);
-    font-size: 13px;
-  }
-  .about-meta-row:last-of-type { border-bottom: none; }
-  .about-meta-label {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 11px;
-    color: var(--ink-dim);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-  }
-  .about-meta-val {
-    color: var(--ink);
-    font-weight: 500;
-    text-align: right;
-  }
-  .about-actions {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-top: 20px;
-  }
+    /* === ABOUT (CLEAN SINGLE COLUMN, NO CREDENTIALS BOX) === */
+    .about-body { max-width: 740px; }
+    .about-body p { font-size: 15.5px; color: var(--text-body); margin-bottom: 18px; line-height: 1.72; }
+    .about-body strong { color: var(--text); font-weight: 600; }
 
-  /* Gradient Banner CTA */
-  .cta-gradient {
-    padding: 88px 24px;
-    background:
-      radial-gradient(90% 100% at 85% 90%, rgba(45, 212, 191, 0.32) 0%, rgba(30, 64, 175, 0.52) 48%, var(--navy-deep) 100%);
-    text-align: center;
-    border-bottom: 1px solid var(--border);
-  }
-
-  footer {
-    padding: 44px 24px;
-    background: #090B0E;
-    font-size: 12.5px;
-    color: var(--ink-dim);
-  }
-  .foot-grid {
-    max-width: 1180px;
-    margin: 0 auto;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 16px;
-  }
-  .foot-links a {
-    color: var(--ink-muted);
-    text-decoration: none;
-    margin-right: 18px;
-    transition: color 0.15s;
-  }
-  .foot-links a:last-child { margin-right: 0; }
-  .foot-links a:hover { color: #fff; }
-
-  @media (max-width: 1024px) {
-    .hero-grid, .flip-grid, .process-shell, .about-grid { grid-template-columns: 1fr; }
-    .flip-card { height: 500px; }
-    .process-col { border-right: none; border-bottom: 1px solid var(--border); }
-    .process-col:last-child { border-bottom: none; }
-  }
-  @media (max-width: 768px) {
-    .nav-links { display: none; }
-    .metrics-grid { grid-template-columns: 1fr 1fr; }
-  }
-</style>
+    /* === FOOTER === */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0; font-size: 12.5px; color: var(--text-muted);
+    }
+    .footer-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 14px;
+    }
+    .footer-inner a:hover { color: var(--accent); }
+  </style>
 </head>
 <body>
 
-<!-- Floating Glass Navbar -->
-<div class="nav-wrap">
-  <nav class="nav-pill">
-    <a href="#" class="brand">
-      <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
-        <path d="M4 20L14 4L24 20H18.5L14 12.5L9.5 20H4Z" fill="#2DD4BF"/>
-        <path d="M11 24L14 19L17 24H11Z" fill="#E2583E"/>
-      </svg>
-      <span>Searsmont Risk</span>
-    </a>
-    <div class="nav-links">
-      <a href="#practices">Practice Lines</a>
-      <a href="#methodology">Methodology</a>
-      <a href="#about">About</a>
-      <a href="#distribution">Co-Broker Access</a>
-    </div>
-    <div class="nav-actions">
-      <a href="https://ledger.searsmontrisk.com" class="btn-ghost">Live WA Schedule</a>
-      <a href="mailto:searsmontrisk@gmail.com?subject=Searsmont%20Risk%20%E2%80%94%20Territory%20%26%20Program%20Inquiry" class="btn-primary">Get in Touch &rarr;</a>
-    </div>
-  </nav>
-</div>
+  <!-- NAVBAR -->
+  <div class="nav-wrap">
+    <nav class="nav">
+      <a href="#" class="brand">
+        <svg class="brand-mark" viewBox="0 0 24 24" fill="none" stroke="#E8A88A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3L3 20h5.5l3.5-7 3.5 7H21L12 3z"/>
+        </svg>
+        Searsmont Risk
+      </a>
+      <div class="nav-links">
+        <a href="#terminals">Terminals</a>
+        <a href="#methodology">Methodology</a>
+        <a href="#about">About</a>
+      </div>
+      <a href="mailto:searsmontrisk@gmail.com?subject=Searsmont%20Risk%20%E2%80%94%20Terminal%20Access" class="nav-cta">Request Access</a>
+    </nav>
+  </div>
 
-<!-- Hero Section -->
-<section class="hero">
-  <div class="container">
-    <div class="hero-grid">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
       <div>
-        <div class="eyebrow-pill">
+        <div class="hero-pill">
           <span class="dot-live"></span>
-          <span>WA Producer #1017377 &bull; Specialty Risk Intelligence</span>
+          SPECIALTY RISK INTELLIGENCE
         </div>
         <h1>
-          Specialty risk.
-          <span class="serif-italic">Mapped ahead of renewal.</span>
+          Specialty risk.<br />
+          <span class="flourish">Mapped ahead of renewal.</span>
         </h1>
-        <p class="hero-sub">
+        <p class="hero-lead">
           Searsmont Valley Management cross-links statutory insurance filings, public works registries, and federal fleet censuses to surface <strong>verified middle-market renewal windows</strong> 90 to 120 days before expiration.
         </p>
-        <div class="hero-cta-row">
-          <a href="#practices" class="btn-primary btn-terra">Explore Interactive Schedules &darr;</a>
-          <a href="https://ledger.searsmontrisk.com" class="btn-ghost">Open Full WA Contractor Ledger &nearr;</a>
+        <div class="hero-actions">
+          <a href="#terminals" class="btn-primary">Explore Live Terminals →</a>
+          <a href="#methodology" class="btn-ghost">How It Works</a>
         </div>
       </div>
 
-      <!-- Node Schematic Card -->
-      <div class="schematic-card">
-        <div class="schematic-top">
-          <span style="font-weight:600;">Multi-Registry Entity Resolution</span>
-          <span class="badge-247">LIVE SYNC</span>
+      <div class="engine-card">
+        <div class="engine-top">
+          <span class="engine-label">Multi-Registry Entity Resolution</span>
+          <span class="sync-badge">LIVE SYNC</span>
         </div>
-        <div style="font-size:16px; font-weight:600;">
-          Four statutory feeds. <span class="serif-italic" style="color:var(--peach); font-size:18px;">One underwriting dossier.</span>
+        <div class="engine-title">
+          Four statutory feeds. <span class="flourish">One account brief.</span>
         </div>
-        <div class="node-row">
-          <div class="node-col">
-            <div class="node-box">
-              <div class="node-code">WA L&amp;I + SURETY</div>
-              <div class="node-desc">Carrier, limit, agency &amp; x-date</div>
+        <div class="engine-flow">
+          <div class="feed-stack">
+            <div class="feed-item">
+              <div class="feed-k">WA L&amp;I + SURETY</div>
+              <div class="feed-v">Carrier, limit, agency &amp; x-date</div>
             </div>
-            <div class="node-box">
-              <div class="node-code">USDOT / FMCSA</div>
-              <div class="node-desc">Power units, drivers &amp; cargo</div>
+            <div class="feed-item">
+              <div class="feed-k">USDOT / FMCSA + DOSH</div>
+              <div class="feed-v">Power units, OOS rates &amp; inspections</div>
             </div>
-            <div class="node-box">
-              <div class="node-code">FAA + FCC + SDR</div>
-              <div class="node-desc">50-state rotorcraft &amp; Part 145 MROs</div>
+            <div class="feed-item">
+              <div class="feed-k">FAA + FCC + SDR</div>
+              <div class="feed-v">50-state rotorcraft &amp; Part 145 MROs</div>
+            </div>
+            <div class="feed-item">
+              <div class="feed-k">TX TDLR SPECIALTY E&amp;S</div>
+              <div class="feed-v">Elevator, water well, auto &amp; sign</div>
             </div>
           </div>
-
-          <div style="color:var(--seafoam); font-family:'IBM Plex Mono',monospace; font-size:16px;">&rarr;</div>
-
-          <div class="node-hub">
-            <div class="mono" style="font-size:10.5px; color:var(--seafoam); letter-spacing:0.08em;">SEARSMONT ENGINE</div>
-            <div style="font-size:15px; font-weight:700; margin:6px 0;">Renewal Dossier</div>
-            <div style="font-size:11.5px; color:var(--ink-muted); line-height:1.45;">Deduplicated principal, incumbent paper &amp; multi-line exposure score</div>
+          <div class="engine-arrow">→</div>
+          <div class="engine-out">
+            <div class="engine-out-k">SEARSMONT ENGINE</div>
+            <div class="engine-out-t">Account Brief</div>
+            <div class="engine-out-d">Deduplicated principal, incumbent paper, active distress clocks &amp; call wedge</div>
           </div>
         </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- Institutional Metrics Strip -->
-<section class="metrics-band">
-  <div class="container">
-    <div class="metrics-grid">
-      <div>
-        <div class="metric-num" id="statWaTotal">992+</div>
-        <div class="metric-label">Active WA $2M+ GL Renewals</div>
-      </div>
-      <div>
-        <div class="metric-num">$2.21B</div>
-        <div class="metric-label">Tracked Primary GL Limits</div>
-      </div>
-      <div>
-        <div class="metric-num" id="statAvTotal">6,831</div>
-        <div class="metric-label">U.S. Rotorcraft &amp; Part 145 MROs</div>
-      </div>
-      <div>
-        <div class="metric-num">90–120d</div>
-        <div class="metric-label">Pre-Expiration Lead Window</div>
+  <!-- LIVE TERMINALS -->
+  <section id="terminals">
+    <div class="container">
+      <div class="eyebrow">01 / LIVE INTELLIGENCE TERMINALS</div>
+      <h2 class="section-h2">
+        Active markets &amp; <span class="flourish">live schedules.</span>
+      </h2>
+      <p class="section-sub">
+        Browse masked renewal and exposure schedules free. Broker and MGA seats unlock full principal contacts, Hunting Cards, and filtered CSV exports.
+      </p>
+
+      <div class="table-wrap">
+        <table class="term-table">
+          <thead>
+            <tr>
+              <th>Terminal</th>
+              <th>Coverage</th>
+              <th>Core Signals</th>
+              <th>Status</th>
+              <th style="text-align:right;">Access</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <div class="t-name">WA Commercial Contractors</div>
+                <div class="t-sub">ledger.searsmontrisk.com</div>
+              </td>
+              <td class="t-cov">11,800+ Renewals (WA)</td>
+              <td>L&amp;I GL &amp; Bonds, Public Works, FMCSA, WA DOSH</td>
+              <td><span class="status-live"><span class="dot-live"></span>LIVE</span></td>
+              <td style="text-align:right;">
+                <a href="https://ledger.searsmontrisk.com" class="launch-btn">Launch Ledger →</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="t-name">US Aviation &amp; Part 145 MRO</div>
+                <div class="t-sub">aviation.searsmontrisk.com</div>
+              </td>
+              <td class="t-cov">6,800+ Operators &amp; MROs (US)</td>
+              <td>FAA Turbine Rotorcraft, Part 145, FCC ULS, SDRs</td>
+              <td><span class="status-live"><span class="dot-live"></span>LIVE</span></td>
+              <td style="text-align:right;">
+                <a href="https://aviation.searsmontrisk.com" class="launch-btn">Launch Aviation →</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="t-name">TX Specialty E&amp;S</div>
+                <div class="t-sub">texas.searsmontrisk.com</div>
+              </td>
+              <td class="t-cov">3,500+ Licenses (TX)</td>
+              <td>TDLR Elevator, Water Well, Auto Recyclers, Sign</td>
+              <td><span class="status-live"><span class="dot-live"></span>LIVE</span></td>
+              <td style="text-align:right;">
+                <a href="https://texas.searsmontrisk.com" class="launch-btn">Launch Texas →</a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- Practice Lines with 3D Flipboards -->
-<section class="section" id="practices">
-  <div class="container">
-    <div class="section-eyebrow">01 / Practice Lines &amp; Live Schedules</div>
-    <h2>
-      Three specialty verticals.
-      <span class="serif-italic">Flip any card to inspect live filings.</span>
-    </h2>
-    <p class="section-lead">
-      Every schedule pairs statutory expiration dates with operational exposure triggers—fleet power units, prevailing-wage awards, or turbine airframe counts—so producers and MGAs quote winnable accounts first.
-    </p>
+  <!-- METHODOLOGY (3 STATIC FLIP CARDS) -->
+  <section id="methodology">
+    <div class="container">
+      <div class="eyebrow">02 / UNDERWRITING ARCHITECTURE</div>
+      <h2 class="section-h2">
+        Built for producers who hunt, <span class="flourish">not list-buyers.</span>
+      </h2>
+      <p class="section-sub">
+        Hover any card to see how Searsmont turns raw regulatory filings into winnable commercial submissions.
+      </p>
 
-    <div class="flip-grid">
-
-      <!-- FLIP CARD 1: WA CONTRACTORS & FLEETS -->
-      <div class="flip-card" id="card-wa">
-        <div class="flip-inner">
-          <!-- Front -->
-          <div class="flip-face flip-front">
-            <div>
-              <div class="card-top-meta">
-                <span class="card-num">01 / CONSTRUCTION &amp; FLEET</span>
-                <span class="status-chip chip-live">Live Statutory Feed</span>
-              </div>
-              <h3 class="card-title">WA Middle-Market Contractors</h3>
-              <p class="card-desc">
-                Deduplicated Washington general and specialty contractors carrying $1M–$5M+ primary GL, enriched with prevailing-wage award history, surety bonds, and USDOT fleet schedules.
-              </p>
-              <div class="tag-list">
-                <span class="tag">Primary GL</span>
-                <span class="tag">Commercial Auto</span>
-                <span class="tag">Inland Marine</span>
-                <span class="tag">E&amp;S / Admitted</span>
-              </div>
+      <div class="flip-grid">
+        <div class="flip-card" tabindex="0">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div class="card-num">01 // SIGNAL</div>
+              <h3>Multi-Clock Triggers</h3>
+              <p>We layer policy X-dates against live safety, fleet, and regulatory distress signals.</p>
+              <span class="flip-hint">Hover to inspect →</span>
             </div>
-            <div>
-              <div class="card-stat-box">
-                <div>
-                  <div class="mono" style="font-size:10px; color:var(--ink-muted);">LIVE WINDOW POOL</div>
-                  <div class="mono" id="waCardPool" style="font-size:16px; font-weight:600; color:var(--seafoam); margin-top:2px;">Loading feed…</div>
-                </div>
-                <div style="text-align:right;">
-                  <div class="mono" style="font-size:10px; color:var(--ink-muted);">E&amp;S + FLEET</div>
-                  <div class="mono" id="waCardFleet" style="font-size:14px; color:#fff; margin-top:2px;">—</div>
-                </div>
-              </div>
-              <button class="flip-btn" onclick="toggleFlip('card-wa')">
-                <span>Flip to Live WA Schedule</span>
-                <span>&#8635;</span>
-              </button>
+            <div class="flip-back">
+              <div class="card-num">01 // EXECUTION</div>
+              <p>Stop cold-calling 120 days out with nothing to say. Searsmont cross-references state policy filings with FMCSA crashes/OOS shutdowns, WA DOSH reactive inspections, and FAA Service Difficulty Reports so you lead with an undeniable underwriting wedge.</p>
             </div>
-          </div>
-
-          <!-- Back (Live Mini Ledger) -->
-          <div class="flip-face flip-back">
-            <div>
-              <div class="card-top-meta">
-                <span class="mono" style="font-size:11px; color:var(--seafoam);">LIVE WA SCHEDULE (MASKED)</span>
-                <button class="flip-btn-back" onclick="toggleFlip('card-wa')">&larr; Overview</button>
-              </div>
-              <div class="mini-filter-bar">
-                <button class="mini-pill active" onclick="filterMiniWa('all', this)">Top All</button>
-                <button class="mini-pill" onclick="filterMiniWa('es', this)">E&amp;S Paper</button>
-                <button class="mini-pill" onclick="filterMiniWa('fleet', this)">5+ Fleet</button>
-              </div>
-            </div>
-            <div class="mini-list" id="miniWaList">
-              <div style="color:var(--ink-muted); font-size:12px; padding:20px 0; text-align:center;">Connecting to Searsmont schedule…</div>
-            </div>
-            <a href="https://ledger.searsmontrisk.com" class="btn-primary" style="width:100%;">Open Full Interactive Schedule &rarr;</a>
           </div>
         </div>
-      </div>
 
-      <!-- FLIP CARD 2: U.S. ROTORCRAFT & PART 145 MROS -->
-      <div class="flip-card" id="card-av">
-        <div class="flip-inner">
-          <!-- Front -->
-          <div class="flip-face flip-front">
-            <div>
-              <div class="card-top-meta">
-                <span class="card-num">02 / AVIATION &amp; MRO</span>
-                <span class="status-chip chip-live">50-State FAA / SDR Feed</span>
-              </div>
-              <h3 class="card-title">U.S. Rotorcraft &amp; Part 145 MROs</h3>
-              <p class="card-desc">
-                50-state mid-market turbine helicopter fleets and FAA Part 145 repair stations cross-matched across FAA Registry, Part 135, Restricted/SPM, FCC Part 87, and Service Difficulty Reports.
-              </p>
-              <div class="tag-list">
-                <span class="tag">Hull &amp; Rotor</span>
-                <span class="tag">Part 145 MROs</span>
-                <span class="tag">Restricted / Fire</span>
-                <span class="tag">SDR Triggers</span>
-              </div>
+        <div class="flip-card" tabindex="0">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div class="card-num">02 // COVERAGE</div>
+              <h3>Blind-Spot Markets</h3>
+              <p>High-premium territories and E&amp;S niches that national X-date aggregators miss.</p>
+              <span class="flip-hint">Hover to inspect →</span>
             </div>
-            <div>
-              <div class="card-stat-box">
-                <div>
-                  <div class="mono" style="font-size:10px; color:var(--ink-muted);">50-STATE UNIVERSE</div>
-                  <div class="mono" id="avCardPool" style="font-size:15px; font-weight:600; color:var(--seafoam); margin-top:2px;">2,841 Fleets &bull; 3,990 MROs</div>
-                </div>
-                <div style="text-align:right;">
-                  <div class="mono" style="font-size:10px; color:var(--ink-muted);">PT. 135 + SPM</div>
-                  <div class="mono" id="avCardMeta" style="font-size:13px; color:#fff; margin-top:2px;">534 Pt.135 &bull; 459 SPM</div>
-                </div>
-              </div>
-              <button class="flip-btn" onclick="toggleFlip('card-av')">
-                <span>Flip to Live U.S. Schedule</span>
-                <span>&#8635;</span>
-              </button>
+            <div class="flip-back">
+              <div class="card-num">02 // EXECUTION</div>
+              <p>Legacy data vendors rely on workers' comp filings—leaving monopolistic state-fund territories like Washington, specialty Texas TDLR E&amp;S classes, and Part 145 aviation MROs completely dark. We build directly off primary regulatory ledgers.</p>
             </div>
-          </div>
-
-          <!-- Back (Live Aviation Mini Ledger) -->
-          <div class="flip-face flip-back">
-            <div>
-              <div class="card-top-meta">
-                <span class="mono" style="font-size:11px; color:var(--seafoam);">LIVE U.S. ROTORCRAFT (MASKED)</span>
-                <button class="flip-btn-back" onclick="toggleFlip('card-av')">&larr; Overview</button>
-              </div>
-              <div class="mini-filter-bar">
-                <button class="mini-pill active" onclick="filterMiniAv('all', this)">Top U.S.</button>
-                <button class="mini-pill" onclick="filterMiniAv('p135', this)">Part 135</button>
-                <button class="mini-pill" onclick="filterMiniAv('spm', this)">Restricted / SPM</button>
-              </div>
-            </div>
-            <div class="mini-list" id="miniAvList">
-              <div style="color:var(--ink-muted); font-size:12px; padding:20px 0; text-align:center;">Connecting to 50-state aviation ledger…</div>
-            </div>
-            <a href="https://aviation.searsmontrisk.com" class="btn-primary" style="width:100%;">Open Full U.S. Aviation &amp; MRO Schedule &rarr;</a>
           </div>
         </div>
-      </div>
 
-      <!-- FLIP CARD 3: SPECIALTY AUCTION HOUSES & SPECIE -->
-      <div class="flip-card" id="card-auc">
-        <div class="flip-inner">
-          <!-- Front -->
-          <div class="flip-face flip-front">
-            <div>
-              <div class="card-top-meta">
-                <span class="card-num">03 / FINE ART &amp; SPECIE</span>
-                <span class="status-chip chip-staged">3,257 Houses Indexed</span>
-              </div>
-              <h3 class="card-title">Specialty Auction Houses</h3>
-              <p class="card-desc">
-                Nationwide commercial auction houses enriched with buyer premium structures, state licensing board rosters, and high-value bailee/transit inventory indicators.
-              </p>
-              <div class="tag-list">
-                <span class="tag">Fine Art &amp; Specie</span>
-                <span class="tag">Bailee Coverage</span>
-                <span class="tag">Transit &amp; Vault</span>
-                <span class="tag">Commercial GL</span>
-              </div>
+        <div class="flip-card" tabindex="0">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div class="card-num">03 // WORKFLOW</div>
+              <h3>Broker-Ready Execution</h3>
+              <p>Unmasked principals, dynamic Hunting Cards, and instant territory exports.</p>
+              <span class="flip-hint">Hover to inspect →</span>
             </div>
-            <div>
-              <div class="card-stat-box">
-                <div>
-                  <div class="mono" style="font-size:10px; color:var(--ink-muted);">INDEXED ENTITIES</div>
-                  <div class="mono" style="font-size:16px; font-weight:600; color:var(--peach); margin-top:2px;">3,257 U.S. Houses</div>
-                </div>
-                <div style="text-align:right;">
-                  <div class="mono" style="font-size:10px; color:var(--ink-muted);">ENRICHMENT</div>
-                  <div class="mono" style="font-size:13px; color:#fff; margin-top:2px;">Premiums + Boards</div>
-                </div>
-              </div>
-              <button class="flip-btn" onclick="toggleFlip('card-auc')">
-                <span>Flip to Specie Sample</span>
-                <span>&#8635;</span>
-              </button>
+            <div class="flip-back">
+              <div class="card-num">03 // EXECUTION</div>
+              <p>Browse live masked schedules free, then unlock exact target accounts with rolling monthly credits—or license an entire state territory for your MGA desk with uncapped CSV exports and automated pre-call briefs.</p>
             </div>
           </div>
-
-          <!-- Back (Auction House Preview) -->
-          <div class="flip-face flip-back">
-            <div>
-              <div class="card-top-meta">
-                <span class="mono" style="font-size:11px; color:var(--peach);">SPECIALTY AUCTION FEED (SAMPLE)</span>
-                <button class="flip-btn-back" onclick="toggleFlip('card-auc')">&larr; Overview</button>
-              </div>
-              <div style="font-size:11px; color:var(--ink-muted); margin-top:6px;">Buyer premium &amp; license verified &bull; Entities masked</div>
-            </div>
-            <div class="mini-list">
-              <div class="mini-row">
-                <div class="mini-row-top"><span>NC-412A &bull; CHARLOTTE</span><span style="color:var(--peach);">22% BP</span></div>
-                <div class="mini-row-sub"><span>Fine Art &amp; Estate</span><span>NCALB Active &bull; Bailee</span></div>
-              </div>
-              <div class="mini-row">
-                <div class="mini-row-top"><span>WA-119A &bull; SEATTLE</span><span style="color:var(--peach);">20% BP</span></div>
-                <div class="mini-row-sub"><span>Collectibles &amp; Jewelry</span><span>Vault &amp; Transit Exposure</span></div>
-              </div>
-              <div class="mini-row">
-                <div class="mini-row-top"><span>NC-884A &bull; RALEIGH</span><span style="color:var(--peach);">18% BP</span></div>
-                <div class="mini-row-sub"><span>Heavy Equipment &amp; Ag</span><span>Yard &amp; Consignment GL</span></div>
-              </div>
-              <div class="mini-row">
-                <div class="mini-row-top"><span>TX-305A &bull; DALLAS</span><span style="color:var(--peach);">25% BP</span></div>
-                <div class="mini-row-sub"><span>Decorative Arts &amp; Wine</span><span>High-Limit Specie</span></div>
-              </div>
-            </div>
-            <a href="mailto:searsmontrisk@gmail.com?subject=Specialty%20Auction%20%26%20Specie%20Schedule%20Access" class="btn-primary" style="width:100%;">Request Specie Territory Cut &rarr;</a>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- === SEARSMONT CORE THESIS (STATIC FLIP CARDS) === -->
-<section class="sr-section" id="methodology">
-  <div class="sr-section-head">
-    <div class="sr-eyebrow">UNDERWRITING ARCHITECTURE</div>
-    <h2 class="sr-h2">Built for Producers Who Hunt, Not List-Buyers</h2>
-  </div>
-
-  <div class="sr-flip-grid">
-    <!-- Card 1 -->
-    <div class="sr-flip-card" tabindex="0">
-      <div class="sr-flip-inner">
-        <div class="sr-flip-front">
-          <div class="sr-card-num">01 // SIGNAL</div>
-          <h3>Multi-Clock Triggers</h3>
-          <p>We layer policy X-dates against live safety, fleet, and regulatory distress signals.</p>
-          <span class="sr-flip-hint">Hover to inspect →</span>
-        </div>
-        <div class="sr-flip-back">
-          <div class="sr-card-num">01 // EXECUTION</div>
-          <p>Stop cold-calling 120 days out with nothing to say. Searsmont cross-references state policy filings with FMCSA crashes/OOS shutdowns, WA DOSH reactive inspections, and FAA Service Difficulty Reports so you lead with an undeniable underwriting wedge.</p>
         </div>
       </div>
     </div>
+  </section>
 
-    <!-- Card 2 -->
-    <div class="sr-flip-card" tabindex="0">
-      <div class="sr-flip-inner">
-        <div class="sr-flip-front">
-          <div class="sr-card-num">02 // COVERAGE</div>
-          <h3>Blind-Spot Markets</h3>
-          <p>High-premium territories and E&amp;S niches that national X-date aggregators miss.</p>
-          <span class="sr-flip-hint">Hover to inspect →</span>
-        </div>
-        <div class="sr-flip-back">
-          <div class="sr-card-num">02 // EXECUTION</div>
-          <p>Legacy data vendors rely on workers' comp filings—leaving monopolistic state-fund territories like Washington, specialty Texas TDLR E&amp;S classes, and Part 145 aviation MROs completely dark. We build directly off primary regulatory ledgers.</p>
-        </div>
-      </div>
-    </div>
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <div class="eyebrow">03 / ABOUT THE DESK</div>
+      <h2 class="section-h2">
+        Built from the account management desk,<br />
+        <span class="flourish">not a software pitch deck.</span>
+      </h2>
 
-    <!-- Card 3 -->
-    <div class="sr-flip-card" tabindex="0">
-      <div class="sr-flip-inner">
-        <div class="sr-flip-front">
-          <div class="sr-card-num">03 // WORKFLOW</div>
-          <h3>Broker-Ready Execution</h3>
-          <p>Unmasked principals, dynamic Hunting Cards, and instant territory exports.</p>
-          <span class="sr-flip-hint">Hover to inspect →</span>
-        </div>
-        <div class="sr-flip-back">
-          <div class="sr-card-num">03 // EXECUTION</div>
-          <p>Browse live masked schedules free, then unlock exact target accounts with rolling monthly credits—or license an entire state territory for your MGA desk with uncapped CSV exports and automated pre-call briefs.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- === LIVE TERMINALS INDEX TABLE === -->
-<section class="sr-section" id="terminals">
-  <div class="sr-section-head">
-    <div class="sr-eyebrow">LIVE INTELLIGENCE TERMINALS</div>
-    <h2 class="sr-h2">Active Markets &amp; Schedules</h2>
-  </div>
-
-  <div class="sr-table-wrap">
-    <table class="sr-term-table">
-      <thead>
-        <tr>
-          <th>Terminal</th>
-          <th>Coverage</th>
-          <th>Core Signals</th>
-          <th>Status</th>
-          <th style="text-align:right;">Access</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>
-            <div class="sr-t-name">WA Commercial Contractors</div>
-            <div class="sr-t-sub">ledger.searsmontrisk.com</div>
-          </td>
-          <td class="sr-mono">11,800+ Renewals (WA)</td>
-          <td>L&amp;I GL &amp; Bonds, Public Works, FMCSA, WA DOSH</td>
-          <td><span class="sr-status-live"><span class="sr-dot"></span>LIVE</span></td>
-          <td style="text-align:right;">
-            <a href="https://ledger.searsmontrisk.com" class="sr-launch-btn">Launch Ledger →</a>
-          </td>
-        </tr>
-        <tr>
-          <td>
-            <div class="sr-t-name">US Aviation &amp; Part 145 MRO</div>
-            <div class="sr-t-sub">aviation.searsmontrisk.com</div>
-          </td>
-          <td class="sr-mono">6,800+ Operators &amp; MROs (US)</td>
-          <td>FAA Turbine Rotorcraft, Part 145, FCC ULS, SDRs</td>
-          <td><span class="sr-status-live"><span class="sr-dot"></span>LIVE</span></td>
-          <td style="text-align:right;">
-            <a href="https://aviation.searsmontrisk.com" class="sr-launch-btn">Launch Aviation →</a>
-          </td>
-        </tr>
-        <tr>
-          <td>
-            <div class="sr-t-name">TX Specialty E&amp;S</div>
-            <div class="sr-t-sub">texas.searsmontrisk.com</div>
-          </td>
-          <td class="sr-mono">3,500+ Licenses (TX)</td>
-          <td>TDLR Elevator, Water Well, Auto Recyclers, Sign</td>
-          <td><span class="sr-status-live"><span class="sr-dot"></span>LIVE</span></td>
-          <td style="text-align:right;">
-            <a href="https://texas.searsmontrisk.com" class="sr-launch-btn">Launch Texas →</a>
-          </td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<!-- 03 / About the Desk -->
-<section class="section" id="about">
-  <div class="container">
-    <div class="section-eyebrow">03 / About the Desk</div>
-    <h2>
-      Built from the account management desk,
-      <span class="serif-italic">not a software pitch deck.</span>
-    </h2>
-
-    <div class="about-grid">
-      <div class="about-prose">
+      <div class="about-body" style="margin-top: 28px;">
         <p>
-          Searsmont Risk grew out of a bottleneck anyone who has worked at a small independent agency knows well. When I was managing commercial P&amp;C accounts, I was buried in day-to-day service work—and every time a tough requote or new submission landed on my desk, the best underwriting edge never came from overpriced x-date software. It came from digging into public registries to see what an operation was actually running.
+          Searsmont Risk grew out of a bottleneck anyone who has worked at a small independent agency knows well. Managing commercial P&amp;C accounts meant being buried in day-to-day service work—and every time a tough requote or new submission landed on the desk, the best underwriting edge never came from overpriced x-date software. It came from digging into public registries to see what an operation was actually running.
         </p>
         <p>
           Cold calling off generic lists was hit-or-miss, enterprise lead platforms weren't in the budget, and between servicing a book there was never time to build a real outbound workflow. After stepping away from the agency side to work in military geospatial engineering, the mapping and data-pipeline skills transferred straight back to commercial insurance.
         </p>
         <p>
-          Today, <strong>Searsmont Valley Management, LLC</strong> (WA P&amp;C Producer #1017377) cross-links primary state and federal filings—WA L&amp;I, FMCSA/USDOT, FAA registries, and FCC licenses—into clean, pre-renewal schedules so specialty brokers and MGAs can spend less time hunting and more time quoting winnable accounts.
-        </p>
-        <p>
-          If you have deeper filters in mind, suggestions, comments, or want to see how we could custom-code a schedule for a specific niche you're chasing down, feel free to hit me up on <a href="https://www.linkedin.com/in/lukusleonard/" target="_blank" rel="noopener noreferrer">LinkedIn</a> or email me directly at <a href="mailto:searsmontrisk@gmail.com">searsmontrisk@gmail.com</a>.
+          Today, <strong>Searsmont Valley Management, LLC</strong> cross-links primary state and federal filings—WA L&amp;I, FMCSA/USDOT, FAA registries, FCC licenses, and Texas TDLR records—into clean, pre-renewal schedules so specialty brokers and MGAs can spend less time hunting and more time quoting winnable accounts.
         </p>
       </div>
-
-      <div class="about-card">
-        <div class="mono" style="font-size:11px; color:var(--seafoam); letter-spacing:0.08em; margin-bottom:14px;">DESK CREDENTIALS</div>
-        <div class="about-meta-row">
-          <span class="about-meta-label">Operating Entity</span>
-          <span class="about-meta-val">Searsmont Valley Management, LLC</span>
-        </div>
-        <div class="about-meta-row">
-          <span class="about-meta-label">Licensure</span>
-          <span class="about-meta-val">WA P&amp;C Producer #1017377</span>
-        </div>
-        <div class="about-meta-row">
-          <span class="about-meta-label">Primary Base</span>
-          <span class="about-meta-val">Puget Sound, WA</span>
-        </div>
-        <div class="about-meta-row">
-          <span class="about-meta-label">Core Stack</span>
-          <span class="about-meta-val">WA L&amp;I &bull; FMCSA &bull; FAA &bull; FCC</span>
-        </div>
-        <div class="about-actions">
-          <a href="https://www.linkedin.com/in/lukusleonard/" target="_blank" rel="noopener noreferrer" class="btn-primary" style="width:100%;">Connect on LinkedIn &nearr;</a>
-          <a href="mailto:searsmontrisk@gmail.com?subject=Searsmont%20Risk%20%E2%80%94%20Custom%20Schedule%20%2F%20Feedback" class="btn-ghost" style="width:100%;">Email searsmontrisk@gmail.com</a>
-        </div>
+    </div>
+  </section>
+  
+ <!-- FOOTER -->
+  <footer>
+    <div class="container footer-inner">
+      <div><strong>Searsmont Risk</strong> — A Division of Searsmont Valley Management LLC</div>
+      <div class="mono">
+        <a href="mailto:searsmontrisk@gmail.com">searsmontrisk@gmail.com</a>
       </div>
     </div>
-  </div>
-</section>
+  </footer>
 
-<!-- Bottom Gradient CTA -->
-<section class="cta-gradient" id="distribution">
-  <div class="container" style="max-width:720px;">
-    <div class="section-eyebrow" style="color:var(--seafoam);">04 / Distribution &amp; Co-Brokerage</div>
-    <h2 style="font-size:clamp(32px, 4vw, 48px);">
-      Built for specialty producers
-      <span class="serif-italic">and forward-looking MGAs.</span>
-    </h2>
-    <p style="font-size:16px; color:rgba(244,246,250,0.85); line-height:1.65; margin:18px 0 32px;">
-      Inspect the live masked Washington contractor or 50-state U.S. aviation &amp; MRO schedules right now, or request a territory-exclusive dossier batch tailored to your carrier appointments and appetite.
-    </p>
-    <div style="display:flex; justify-content:center; gap:14px; flex-wrap:wrap;">
-      <a href="https://ledger.searsmontrisk.com" class="btn-primary">Launch WA Renewal Schedule &rarr;</a>
-      <a href="https://aviation.searsmontrisk.com" class="btn-ghost">Launch U.S. Aviation &amp; MRO Schedule &nearr;</a>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="foot-grid">
-    <div>
-      <strong style="color:var(--ink);">Searsmont Risk</strong> &mdash; Operated by Searsmont Valley Management, LLC &bull; WA Licensed Insurance Producer #1017377
-    </div>
-    <div class="mono foot-links">
-      <a href="#about">About</a>
-      <a href="https://ledger.searsmontrisk.com">ledger.searsmontrisk.com</a>
-      <a href="https://aviation.searsmontrisk.com">aviation.searsmontrisk.com</a>
-      <a href="https://www.linkedin.com/in/lukusleonard/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      <a href="mailto:searsmontrisk@gmail.com">searsmontrisk@gmail.com</a>
-    </div>
-  </div>
-</footer>
-
-<script>
-// --- WA CONTRACTORS FEED ---
-const SUPABASE_URL = "https://jhisabcjarskgttboyti.supabase.co";
-const SUPABASE_KEY = "sb_publishable_N3I24ZYALl-D7TQnj6MlXg_PQ4faA-4";
-const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-const ES_REGEX = /(specialty|surp|lloyd|admiral|scottsdale|canopius|kinsale|crum|aspen|capitol|clear blue|obsidian|richmond|southlake|markel|ascot)/i;
-
-// --- 50-STATE U.S. AVIATION FEED (TOP 60 PREVIEW) ---
-const AV_API_URL = "https://ucoqsqxrofngqbpdwqgn.supabase.co/rest/v1/us_aviation_teaser?select=*&order=turbine_count.desc,twin_count.desc,dossier_id.asc&limit=60";
-const AV_API_KEY = "sb_publishable_TjHh3y-C-KGaf0pIM6J97g_WA5g7LLD";
-
-let WA_MINI_ROWS = [];
-let AV_MINI_ROWS = [];
-
-function toggleFlip(cardId) {
-  document.getElementById(cardId).classList.toggle("flipped");
-}
-
-function fmtCompact(n) {
-  if (!n || isNaN(n)) return "$0";
-  if (n >= 1e9) return "$" + (n / 1e9).toFixed(2) + "B";
-  if (n >= 1e6) return "$" + (n / 1e6).toFixed(2) + "M";
-  if (n >= 1e3) return "$" + Math.round(n / 1e3) + "K";
-  return "$" + Math.round(n).toLocaleString("en-US");
-}
-
-function isES(c) { return ES_REGEX.test(c || ""); }
-
-function renderMiniWa(rows) {
-  const box = document.getElementById("miniWaList");
-  if (!rows.length) {
-    box.innerHTML = `<div style="color:var(--ink-muted); font-size:12px; padding:16px 0; text-align:center;">No matching records in preview.</div>`;
-    return;
-  }
-  box.innerHTML = rows.slice(0, 6).map(r => {
-    const units = Number(r.power_units || 0);
-    const pw = Number(r.public_works_total_volume || 0);
-    const tag = units > 0 ? `${units}U FLEET` : (isES(r.insurance_carrier) ? "E&S PAPER" : fmtCompact(r.insurance_amount) + " GL");
-    return `
-      <div class="mini-row">
-        <div class="mini-row-top">
-          <span>${r.ledger_id} &bull; ${(r.city || "WA").toUpperCase()}</span>
-          <span style="color:var(--seafoam);">${tag}</span>
-        </div>
-        <div class="mini-row-sub">
-          <span>${r.insurance_carrier || "Carrier on file"}</span>
-          <span>Exp ${r.insurance_expiration_date || "—"}</span>
-        </div>
-        <div class="mini-row-sub" style="color:var(--ink-dim);">
-          <span>${r.insurance_agency || "Unlisted / Direct"}</span>
-          <span>${pw > 0 ? "PW " + fmtCompact(pw) : "Private Comm."}</span>
-        </div>
-      </div>
-    `;
-  }).join("");
-}
-
-function filterMiniWa(mode, btn) {
-  document.querySelectorAll("#card-wa .mini-pill").forEach(el => el.classList.remove("active"));
-  btn.classList.add("active");
-  if (mode === "es") {
-    renderMiniWa(WA_MINI_ROWS.filter(r => isES(r.insurance_carrier)));
-  } else if (mode === "fleet") {
-    renderMiniWa(WA_MINI_ROWS.filter(r => Number(r.power_units || 0) >= 5));
-  } else {
-    renderMiniWa(WA_MINI_ROWS);
-  }
-}
-
-async function loadWaPreview() {
-  const { data, error } = await sb
-    .from("wa_public_teaser")
-    .select("*")
-    .eq("state", "WA")
-    .order("public_works_total_volume", { ascending: false })
-    .limit(60);
-
-  if (error || !data) {
-    document.getElementById("waCardPool").textContent = "Live Schedule Active";
-    return;
-  }
-  WA_MINI_ROWS = data;
-  const esCount = data.filter(r => isES(r.insurance_carrier)).length;
-  const fleetCount = data.filter(r => Number(r.power_units || 0) > 0).length;
-  document.getElementById("waCardPool").textContent = "WA Middle-Market";
-  document.getElementById("waCardFleet").textContent = `${fleetCount}/60 Fleets • ${esCount} E&S`;
-  renderMiniWa(WA_MINI_ROWS);
-}
-
-// --- 50-STATE AVIATION PREVIEW ---
-function renderMiniAv(rows) {
-  const box = document.getElementById("miniAvList");
-  if (!rows.length) {
-    box.innerHTML = `<div style="color:var(--ink-muted); font-size:12px; padding:16px 0; text-align:center;">No matching operators in preview.</div>`;
-    return;
-  }
-  box.innerHTML = rows.slice(0, 6).map(r => {
-    const signals = [
-      r.is_part135 ? "Part 135" : "",
-      r.is_restricted ? (r.restricted_missions || "Restricted") : "",
-      r.has_active_fcc ? "FCC AC" : ""
-    ].filter(Boolean).join(" • ") || "Utility / Non-135";
-
-    const twinNote = (r.twin_count || 0) > 0 ? ` (${r.twin_count} Twin)` : "";
-    return `
-      <div class="mini-row">
-        <div class="mini-row-top">
-          <span>${r.dossier_id} &bull; ${r.state || "US"}</span>
-          <span style="color:var(--seafoam);">${r.turbine_count || 0} TURBINES${twinNote}</span>
-        </div>
-        <div class="mini-row-sub">
-          <span style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:210px;">${r.models || "—"}</span>
-          <span>${r.total_helis || 0} Total</span>
-        </div>
-        <div class="mini-row-sub" style="color:var(--ink-dim);">
-          <span style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${signals}</span>
-        </div>
-      </div>
-    `;
-  }).join("");
-}
-
-function filterMiniAv(mode, btn) {
-  document.querySelectorAll("#card-av .mini-pill").forEach(el => el.classList.remove("active"));
-  btn.classList.add("active");
-  if (mode === "p135") {
-    renderMiniAv(AV_MINI_ROWS.filter(r => r.is_part135));
-  } else if (mode === "spm") {
-    renderMiniAv(AV_MINI_ROWS.filter(r => r.is_restricted));
-  } else {
-    renderMiniAv(AV_MINI_ROWS);
-  }
-}
-
-async function loadAvPreview() {
-  try {
-    const res = await fetch(AV_API_URL, {
-      headers: { apikey: AV_API_KEY }
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
-    AV_MINI_ROWS = data || [];
-    renderMiniAv(AV_MINI_ROWS);
-  } catch (err) {
-    console.error("Aviation preview failed:", err);
-  }
-}
-
-loadWaPreview();
-loadAvPreview();
-</script>
 </body>
 </html>
