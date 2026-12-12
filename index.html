@@ -1,1033 +1,1740 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Searsmont Risk Co. — Pre-Bind Exposure Indices</title>
-  <meta name="description" content="Searsmont Risk Co. compiles pre-bind exposure signals and incumbent market timing across specialty commercial verticals—giving producers a verified reason to call 90 to 120 days ahead of renewal." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #0F1726;
-      --bg-deep: #0B121F;
-      --surface: #162134;
-      --surface-inner: #121B2C;
-      --surface-hover: #1B2840;
-      --tan: #D5B893;
-      --tan-bright: #E5C9A3;
-      --tan-dim: rgba(213, 184, 147, 0.35);
-      --oxblood: #7A2329;
-      --ink: #F1F5F9;
-      --ink-body: #CBD5E1;
-      --ink-muted: #94A3B8;
-      --ink-dim: #64748B;
-      --border: rgba(148, 163, 184, 0.16);
-      --border-strong: rgba(148, 163, 184, 0.28);
-      --green: #34D399;
-      color-scheme: dark;
-    }
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Searsmont Risk Co. — Entity-Resolved Underwriting Intelligence</title>
+<meta name="description" content="Searsmont Risk cross-matches siloed federal and state regulatory databases to surface distressed commercial accounts 60–120 days before renewal." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #0E1522;
+    --panel: #141D2E;
+    --panel-elev: #192336;
+    --panel-hover: #1E2A40;
+    --hairline: rgba(148, 163, 184, 0.14);
+    --hairline-strong: rgba(148, 163, 184, 0.26);
+    --ink: #F1F5F9;
+    --ink-muted: #94A3B8;
+    --ink-dim: #64748B;
+    --tan: #D5B893;
+    --tan-hover: #E5C9A3;
+    --tan-soft: rgba(213, 184, 147, 0.10);
+    --tan-border: rgba(213, 184, 147, 0.34);
+    --coral: #E8836B;
+    --coral-soft: rgba(232, 131, 107, 0.12);
+    --coral-border: rgba(232, 131, 107, 0.38);
+    --green: #34D399;
+    --green-soft: rgba(52, 211, 153, 0.12);
+    --max-w: 1180px;
+    --radius: 6px;
+    color-scheme: dark;
+  }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; background: var(--bg); }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.55;
+    overflow-x: hidden;
+  }
 
-    body {
-      position: relative;
-      min-height: 100vh;
-      background-color: var(--bg);
-      background-image:
-        radial-gradient(920px 620px at 88% 12%, rgba(168, 126, 84, 0.15), transparent 64%),
-        radial-gradient(880px 560px at 70% 52%, rgba(44, 72, 118, 0.20), transparent 68%),
-        radial-gradient(760px 520px at 90% 88%, rgba(150, 112, 74, 0.11), transparent 65%),
-        radial-gradient(900px 640px at 14% 25%, rgba(11, 18, 31, 0.72), transparent 72%);
-      color: var(--ink);
-      font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-    }
+  .mono {
+    font-family: 'IBM Plex Mono', monospace;
+    font-variant-numeric: tabular-nums;
+  }
+  .disp { font-family: 'Fraunces', serif; }
 
-    /* Ambient technical grid fading across right-hand field */
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      background-image:
-        linear-gradient(to right, rgba(213, 184, 147, 0.055) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(213, 184, 147, 0.055) 1px, transparent 1px);
-      background-size: 56px 56px;
-      -webkit-mask-image: radial-gradient(ellipse 72% 85% at 82% 45%, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.45) 50%, transparent 86%);
-      mask-image: radial-gradient(ellipse 72% 85% at 82% 45%, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.45) 50%, transparent 86%);
-    }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; }
 
-    body > * { position: relative; z-index: 1; }
+  .container {
+    width: 100%;
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 0 24px;
+  }
 
-    a { color: inherit; text-decoration: none; }
-    .mono { font-family: 'IBM Plex Mono', monospace; }
-    .serif { font-family: 'Fraunces', Georgia, serif; }
-    .flourish {
-      font-family: 'Fraunces', Georgia, serif;
-      font-style: italic;
-      font-weight: 400;
-      color: var(--tan);
-    }
+  /* =====================================================================
+     STICKY TOPBAR
+  ===================================================================== */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(14, 21, 34, 0.88);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .topbar-inner {
+    height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    flex-shrink: 0;
+  }
+  .brand-wordmark {
+    font-family: 'Fraunces', serif;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--tan);
+    line-height: 1;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+  }
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-muted);
+    transition: color 0.15s ease;
+  }
+  .nav-links a:hover { color: var(--ink); }
 
-    /* === NAVBAR === */
-    .nav-wrap {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(15, 23, 38, 0.86);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 15px 28px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      color: var(--ink);
-    }
-    .brand-name {
-      font-family: 'Fraunces', Georgia, serif;
-      font-size: 20px;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      color: var(--ink);
-    }
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-    }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 26px;
-      font-size: 13.5px;
-      font-weight: 500;
-      color: var(--ink-muted);
-    }
-    .nav-links a { transition: color 0.15s ease; }
-    .nav-links a:hover { color: var(--tan); }
+  .nav-cta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
 
-    .btn-tan {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      padding: 10px 18px;
-      border-radius: 6px;
-      border: 1px solid var(--tan);
-      background: var(--tan);
-      color: var(--bg-deep);
-      font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
-    }
-    .btn-tan:hover {
-      background: var(--tan-bright);
-      border-color: var(--tan-bright);
-      transform: translateY(-1px);
-    }
-    .btn-ghost {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      padding: 10px 18px;
-      border-radius: 6px;
-      border: 1px solid var(--border-strong);
-      background: rgba(22, 33, 52, 0.72);
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 500;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: border-color 0.15s ease, color 0.15s ease;
-    }
-    .btn-ghost:hover { border-color: var(--tan); color: var(--tan); }
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px 16px;
+    border-radius: var(--radius);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid var(--hairline-strong);
+    background: transparent;
+    color: var(--ink);
+    transition: all 0.15s ease;
+    white-space: nowrap;
+  }
+  .btn:hover {
+    border-color: var(--tan);
+    color: var(--tan);
+  }
+  .btn-primary {
+    background: var(--tan);
+    border-color: var(--tan);
+    color: #0E1522;
+    font-weight: 700;
+  }
+  .btn-primary:hover {
+    background: var(--tan-hover);
+    border-color: var(--tan-hover);
+    color: #0E1522;
+  }
+  .btn-lg {
+    padding: 12px 20px;
+    font-size: 13.5px;
+  }
 
-    /* === LAYOUT === */
-    .container {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 0 28px;
-    }
-    section {
-      padding: 88px 0;
-    }
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--tan);
-      margin-bottom: 16px;
-    }
-    .eyebrow::before {
-      content: "";
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--tan);
-    }
-    .section-h2 {
-      font-size: clamp(32px, 4vw, 46px);
-      font-weight: 700;
-      line-height: 1.12;
-      letter-spacing: -0.025em;
-      color: var(--ink);
-      margin-bottom: 14px;
-    }
-    .section-sub {
-      font-size: 15.5px;
-      color: var(--ink-muted);
-      max-width: 640px;
-      margin-bottom: 42px;
-    }
+  /* Section Spacing & Shared Typography */
+  section.block {
+    padding: 92px 0;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--tan);
+    margin-bottom: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--tan);
+  }
+  h2.section-title {
+    margin: 0 0 12px;
+    font-size: clamp(26px, 3.2vw, 36px);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    color: var(--ink);
+  }
+  .section-sub {
+    margin: 0;
+    font-size: 15px;
+    color: var(--ink-muted);
+    max-width: 620px;
+    line-height: 1.6;
+  }
 
-    /* === HERO === */
-    .hero {
-      padding: 88px 0 92px;
-    }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 0.96fr 1.04fr;
-      gap: 54px;
-      align-items: center;
-    }
-    .hero h1 {
-      font-size: clamp(42px, 5vw, 58px);
-      font-weight: 700;
-      line-height: 1.08;
-      letter-spacing: -0.028em;
-      color: var(--ink);
-      margin-bottom: 22px;
-    }
-    .hero-lead {
-      font-size: 16px;
-      color: var(--ink-body);
-      max-width: 495px;
-      line-height: 1.65;
-      margin-bottom: 32px;
-    }
-    .hero-actions {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
+  /* Trigger Pills */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    border: 1px solid var(--hairline-strong);
+    background: rgba(148, 163, 184, 0.08);
+    color: var(--ink-muted);
+    white-space: nowrap;
+  }
+  .pill-coral {
+    color: var(--coral);
+    background: var(--coral-soft);
+    border-color: var(--coral-border);
+    font-weight: 600;
+  }
+  .pill-tan {
+    color: var(--tan);
+    background: var(--tan-soft);
+    border-color: var(--tan-border);
+    font-weight: 600;
+  }
+  .pill-green {
+    color: var(--green);
+    background: var(--green-soft);
+    border-color: rgba(52, 211, 153, 0.32);
+    font-weight: 600;
+  }
 
-    /* Pre-Bind Architecture Diagram Card */
-    .arch-panel {
-      position: relative;
-      background: rgba(22, 33, 52, 0.88);
-      border: 1px solid var(--border);
-      border-top: 2px solid var(--tan);
-      border-radius: 10px;
-      padding: 28px 26px 26px;
-      box-shadow: 0 26px 60px rgba(0, 0, 0, 0.42);
-    }
-    .arch-eyebrow {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 11px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--tan);
-      margin-bottom: 8px;
-    }
-    .arch-title {
-      font-size: 23px;
-      font-weight: 700;
-      line-height: 1.2;
-      letter-spacing: -0.015em;
-      color: var(--ink);
-      margin-bottom: 24px;
-    }
-    .arch-title .flourish {
-      display: block;
-      font-size: 24px;
-      margin-top: 2px;
-    }
+  /* =====================================================================
+     1. SPLIT HERO + LIVE TELEMETRY CARD
+  ===================================================================== */
+  .hero {
+    padding: 76px 0 84px;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.08fr 0.92fr;
+    gap: 52px;
+    align-items: center;
+  }
+  .hero-h1 {
+    margin: 0 0 20px;
+    font-size: clamp(34px, 4.4vw, 52px);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+    color: var(--ink);
+  }
+  .hero-h1 em {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 500;
+    color: var(--tan);
+  }
+  .hero-copy {
+    margin: 0 0 30px;
+    font-size: 15.5px;
+    color: var(--ink-muted);
+    max-width: 540px;
+    line-height: 1.65;
+  }
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .hero-meta {
+    margin-top: 22px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-dim);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
 
-    .arch-flow {
-      display: grid;
-      grid-template-columns: 1.12fr 42px 0.88fr;
-      align-items: center;
-    }
-    .signal-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .signal-box {
-      background: rgba(15, 23, 38, 0.72);
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      padding: 11px 14px;
-      transition: border-color 0.15s ease;
-    }
-    .signal-box:hover { border-color: var(--tan-dim); }
-    .signal-k {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 10.5px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      color: var(--tan);
-      text-transform: uppercase;
-    }
-    .signal-v {
-      font-size: 11.5px;
-      color: var(--ink-muted);
-      margin-top: 2px;
-      line-height: 1.38;
-    }
+  /* Live Account Brief Preview Card */
+  .brief-card {
+    background: var(--panel);
+    border: 1px solid var(--hairline-strong);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  }
+  .brief-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 11px 16px;
+    background: var(--panel-elev);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .brief-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .live-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 8px rgba(52, 211, 153, 0.7);
+  }
+  .brief-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-bottom: 1px solid var(--hairline);
+    background: rgba(14, 21, 34, 0.45);
+  }
+  .brief-tab {
+    padding: 10px 8px;
+    border: none;
+    border-right: 1px solid var(--hairline);
+    background: transparent;
+    color: var(--ink-muted);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    position: relative;
+  }
+  .brief-tab:last-child { border-right: none; }
+  .brief-tab:hover { color: var(--ink); background: rgba(255, 255, 255, 0.02); }
+  .brief-tab.active {
+    color: var(--tan);
+    background: var(--panel);
+    font-weight: 600;
+  }
+  .brief-tab.active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: var(--tan);
+  }
 
-    .connector-col {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      height: 100%;
-    }
-    .connector-svg {
-      width: 42px;
-      height: 236px;
-      display: block;
-    }
-    .connector-mobile {
-      display: none;
-      text-align: center;
-      color: var(--tan);
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 16px;
-      padding: 8px 0;
-    }
+  .brief-body {
+    padding: 20px;
+    transition: opacity 0.18s ease;
+  }
+  .brief-body.fading { opacity: 0.35; }
 
-    .brief-out {
-      background: rgba(15, 23, 38, 0.85);
-      border: 1px solid var(--border-strong);
-      border-top: 2px solid var(--tan);
-      border-radius: 8px;
-      padding: 20px 16px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
-    }
-    .brief-eyebrow {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 9.5px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--tan);
-      margin-bottom: 4px;
-    }
-    .brief-title {
-      font-size: 16.5px;
-      font-weight: 700;
-      color: var(--ink);
-      margin-bottom: 14px;
-    }
-    .brief-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .brief-list li {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      font-size: 12px;
-      color: var(--ink-body);
-      line-height: 1.35;
-    }
-    .brief-list li::before {
-      content: "✓";
-      color: var(--green);
-      font-weight: 700;
-      font-size: 11.5px;
-      flex-shrink: 0;
-    }
+  .brief-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .brief-id {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .brief-loc {
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    margin-top: 3px;
+  }
+  .brief-kv {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 12px 14px;
+    background: var(--bg);
+    border: 1px solid var(--hairline);
+    border-radius: 6px;
+    margin-bottom: 14px;
+  }
+  .kv-k {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+    margin-bottom: 3px;
+  }
+  .kv-v {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .brief-clocks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+  .brief-wedge {
+    padding: 13px 14px;
+    background: rgba(213, 184, 147, 0.05);
+    border: 1px solid var(--tan-border);
+    border-left: 2px solid var(--tan);
+    border-radius: 5px;
+  }
+  .brief-wedge-h {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--tan);
+    font-weight: 600;
+    margin-bottom: 5px;
+  }
+  .brief-wedge p {
+    margin: 0;
+    font-size: 12.5px;
+    color: #CBD5E1;
+    line-height: 1.55;
+  }
 
-    /* === PLATFORM INDICES (2x2 GRID) === */
-    .indices-section {
-      padding-top: 72px;
-      border-top: 1px solid var(--border);
-    }
-    .indices-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 22px;
-    }
-    .index-card {
-      background: rgba(22, 33, 52, 0.85);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 26px 26px 24px;
-      display: flex;
-      flex-direction: column;
-      transition: border-color 0.16s ease, transform 0.16s ease;
-    }
-    .index-card.is-live {
-      border-top: 2px solid var(--tan);
-    }
-    .index-card.is-live:hover {
-      border-color: var(--tan-dim);
-      border-top-color: var(--tan-bright);
-      transform: translateY(-2px);
-    }
-    .index-card.is-dev {
-      background: rgba(18, 27, 44, 0.68);
-      border-color: rgba(148, 163, 184, 0.12);
-    }
-    .index-top {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-    }
-    .pill-live {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      color: var(--green);
-      background: rgba(52, 211, 153, 0.11);
-      border: 1px solid rgba(52, 211, 153, 0.32);
-    }
-    .pill-live::before {
-      content: "";
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--green);
-    }
-    .pill-dev {
-      display: inline-flex;
-      align-items: center;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 10px;
-      font-weight: 500;
-      letter-spacing: 0.08em;
-      color: var(--ink-muted);
-      background: rgba(100, 116, 139, 0.16);
-      border: 1px solid rgba(148, 163, 184, 0.24);
-    }
-    .index-domain {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 11.5px;
-      color: var(--ink-dim);
-    }
-    .index-card h3 {
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: -0.015em;
-      color: var(--ink);
-      margin-bottom: 10px;
-    }
-    .index-card.is-dev h3 { color: #E2E8F0; }
-    .index-desc {
-      font-size: 13.5px;
-      color: var(--ink-muted);
-      line-height: 1.58;
-      margin-bottom: 18px;
-    }
-    .index-meta {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 11.5px;
-      color: var(--ink-body);
-      margin-top: auto;
-      margin-bottom: 18px;
-    }
-    .index-card.is-dev .index-meta { color: var(--ink-dim); }
-    .index-foot { display: flex; align-items: center; }
-    .btn-dev {
-      display: inline-flex;
-      align-items: center;
-      padding: 9px 15px;
-      border-radius: 6px;
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      background: rgba(15, 23, 38, 0.55);
-      color: var(--ink-dim);
-      font-size: 12.5px;
-      font-weight: 500;
-      cursor: default;
-      user-select: none;
-    }
+  /* =====================================================================
+     2. LIVE INDEX COVERAGE STRIP
+  ===================================================================== */
+  .coverage-strip {
+    border-bottom: 1px solid var(--hairline);
+    background: rgba(20, 29, 46, 0.45);
+  }
+  .coverage-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .cov-cell {
+    padding: 28px 24px;
+    border-right: 1px solid var(--hairline);
+  }
+  .cov-cell:first-child { padding-left: 0; }
+  .cov-cell:last-child { border-right: none; padding-right: 0; }
+  .cov-val {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.1;
+    margin-bottom: 6px;
+  }
+  .cov-val.tan { color: var(--tan); }
+  .cov-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .cov-sub {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    color: var(--ink-dim);
+    line-height: 1.45;
+  }
 
-    /* === OUR STORY & OPERATING PRINCIPLES === */
-    .story-section {
-      padding-top: 84px;
-      padding-bottom: 72px;
-      border-top: 1px solid var(--border);
-    }
-    .story-grid {
-      display: grid;
-      grid-template-columns: 1.08fr 0.92fr;
-      gap: 48px;
-      align-items: start;
-      margin-bottom: 58px;
-    }
-    .story-copy {
-      margin-top: 24px;
-      padding-left: 22px;
-      border-left: 2px solid var(--tan);
-      font-size: 15.5px;
-      line-height: 1.75;
-      color: var(--ink-body);
-    }
+  /* =====================================================================
+     3. ONE RENEWAL DATE. FOUR DIFFERENT REALITIES.
+  ===================================================================== */
+  .realities-grid {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: 28px;
+    align-items: stretch;
+  }
+  .reality-list {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--hairline);
+  }
+  .reality-row {
+    width: 100%;
+    text-align: left;
+    padding: 18px 18px 18px 16px;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--hairline);
+    border-left: 2px solid transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    transition: all 0.15s ease;
+    color: var(--ink-muted);
+  }
+  .reality-row:hover {
+    background: rgba(25, 35, 54, 0.55);
+    color: var(--ink);
+  }
+  .reality-row.active {
+    background: var(--panel);
+    border-left-color: var(--tan);
+    color: var(--ink);
+  }
+  .reality-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-dim);
+    margin-right: 12px;
+  }
+  .reality-row.active .reality-num { color: var(--tan); }
+  .reality-title {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: inherit;
+  }
+  .reality-sub {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-dim);
+    margin-top: 3px;
+  }
+  .reality-arrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    color: var(--ink-dim);
+    transition: transform 0.15s ease, color 0.15s ease;
+  }
+  .reality-row.active .reality-arrow {
+    color: var(--tan);
+    transform: translateX(3px);
+  }
 
-    .principles-card {
-      background: rgba(22, 33, 52, 0.85);
-      border: 1px solid var(--border);
-      border-top: 2px solid var(--tan);
-      border-radius: 10px;
-      padding: 26px 28px;
-      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.32);
-    }
-    .principles-head {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--tan);
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 4px;
-    }
-    .principle-item {
-      padding: 18px 0;
-      border-bottom: 1px solid var(--border);
-    }
-    .principle-item:last-child {
-      border-bottom: none;
-      padding-bottom: 4px;
-    }
-    .principle-item h3 {
-      font-size: 15.5px;
-      font-weight: 700;
-      color: var(--ink);
-      margin-bottom: 5px;
-    }
-    .principle-item p {
-      font-size: 13.5px;
-      color: var(--ink-muted);
-      line-height: 1.55;
-    }
+  .reality-panel {
+    background: var(--panel);
+    border: 1px solid var(--hairline-strong);
+    border-radius: 8px;
+    padding: 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .rp-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .rp-row {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 12px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--hairline);
+    align-items: start;
+  }
+  .rp-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .rp-k {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-dim);
+    padding-top: 2px;
+  }
+  .rp-v {
+    font-size: 13.5px;
+    color: var(--ink);
+    line-height: 1.55;
+  }
 
-    /* Bottom CTA Banner */
-    .cta-banner {
-      position: relative;
-      background: rgba(22, 33, 52, 0.82);
-      border: 1px solid var(--border-strong);
-      border-radius: 9px;
-      padding: 24px 28px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      flex-wrap: wrap;
-      box-shadow: inset 2px 0 0 rgba(213, 184, 147, 0.45), inset -2px 0 0 rgba(213, 184, 147, 0.45);
-    }
-    .cta-banner h3 {
-      font-size: 19px;
-      font-weight: 700;
-      color: var(--ink);
-      margin-bottom: 4px;
-    }
-    .cta-banner p {
-      font-size: 13.5px;
-      color: var(--ink-muted);
-    }
+  /* =====================================================================
+     4. 5-COLUMN PIPELINE STRIP
+  ===================================================================== */
+  .pipeline-grid {
+    margin-top: 42px;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    border: 1px solid var(--hairline);
+    border-radius: 8px;
+    background: var(--panel);
+    overflow: hidden;
+  }
+  .pipe-step {
+    padding: 24px 20px;
+    border-right: 1px solid var(--hairline);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .pipe-step:last-child { border-right: none; }
+  .pipe-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    color: var(--tan);
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+  }
+  .pipe-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+    margin: 0 0 8px;
+  }
+  .pipe-desc {
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    line-height: 1.55;
+  }
+  /* Minimal Mosaic-style vertical bar signal glyph */
+  .signal-bars {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 4px;
+    height: 26px;
+    padding-top: 6px;
+  }
+  .signal-bars span {
+    width: 5px;
+    border-radius: 1.5px;
+    background: rgba(148, 163, 184, 0.22);
+  }
+  .signal-bars span.lit {
+    background: var(--tan);
+  }
 
-    /* === FOOTER === */
-    footer {
-      border-top: 1px solid var(--border);
-      background: rgba(11, 18, 31, 0.65);
-      padding: 24px 0;
-    }
-    .footer-inner {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      gap: 16px;
-      font-size: 13px;
-    }
-    .footer-brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-family: 'Fraunces', Georgia, serif;
-      font-weight: 600;
-      font-size: 15px;
-      color: var(--ink);
-    }
-    .footer-mid {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 12px;
-      color: var(--ink-dim);
-      text-align: center;
-    }
-    .footer-right {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 12.5px;
-      color: var(--tan);
-      text-align: right;
-    }
-    .footer-right a:hover { color: var(--tan-bright); text-decoration: underline; }
+  /* =====================================================================
+     5. ONE RESOLUTION ENGINE. FOUR SPECIALTY TERMINALS.
+  ===================================================================== */
+  .terminals-grid {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: 330px 1fr;
+    border: 1px solid var(--hairline-strong);
+    border-radius: 8px;
+    background: var(--panel);
+    overflow: hidden;
+  }
+  .term-tabs {
+    border-right: 1px solid var(--hairline);
+    background: rgba(14, 21, 34, 0.45);
+    display: flex;
+    flex-direction: column;
+  }
+  .term-tab {
+    width: 100%;
+    text-align: left;
+    padding: 20px 18px;
+    border: none;
+    border-bottom: 1px solid var(--hairline);
+    border-left: 2px solid transparent;
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .term-tab:last-child { border-bottom: none; }
+  .term-tab:hover { background: rgba(25, 35, 54, 0.65); }
+  .term-tab.active {
+    background: var(--panel);
+    border-left-color: var(--tan);
+  }
+  .term-tab-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .term-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    color: var(--ink-dim);
+  }
+  .term-tab.active .term-num { color: var(--tan); }
+  .term-status {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    padding: 2px 6px;
+    border-radius: 3px;
+  }
+  .term-status.live {
+    color: var(--green);
+    background: var(--green-soft);
+    border: 1px solid rgba(52, 211, 153, 0.3);
+  }
+  .term-status.wip {
+    color: var(--tan);
+    background: var(--tan-soft);
+    border: 1px solid var(--tan-border);
+  }
+  .term-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+  }
 
-    /* === REQUEST ACCESS MODAL === */
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 1000;
-      background: rgba(8, 13, 24, 0.82);
-      backdrop-filter: blur(4px);
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-    }
-    .modal-backdrop.open { display: flex; }
-    .access-modal {
-      position: relative;
-      width: 100%;
-      max-width: 780px;
-      background: var(--bg);
-      border: 1px solid var(--tan-dim);
-      border-top: 2px solid var(--tan);
-      border-radius: 10px;
-      padding: 28px;
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72);
-    }
-    .modal-close {
-      position: absolute;
-      top: 16px;
-      right: 18px;
-      background: none;
-      border: none;
-      color: var(--ink-muted);
-      font-size: 19px;
-      cursor: pointer;
-    }
-    .modal-close:hover { color: var(--tan); }
-    .modal-head { text-align: center; margin-bottom: 22px; }
-    .modal-title {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 11px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--tan);
-      margin-bottom: 6px;
-    }
-    .modal-h3 {
-      font-size: 24px;
-      font-weight: 700;
-      color: var(--ink);
-      margin-bottom: 6px;
-    }
-    .modal-sub {
-      font-size: 13.5px;
-      color: var(--ink-muted);
-    }
-    .modal-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-      margin-bottom: 18px;
-    }
-    .opt-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-    }
-    .opt-card.featured { border-color: var(--tan); }
-    .opt-k {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 10.5px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--tan);
-      margin-bottom: 6px;
-    }
-    .opt-v {
-      font-size: 21px;
-      font-weight: 700;
-      color: var(--ink);
-      margin-bottom: 6px;
-    }
-    .opt-d {
-      font-size: 12.5px;
-      color: var(--ink-muted);
-      line-height: 1.5;
-      margin-bottom: 16px;
-    }
-    .opt-card .btn-tan, .opt-card .btn-ghost {
-      margin-top: auto;
-      width: 100%;
-      padding: 9px 12px;
-      font-size: 12.5px;
-    }
-    .modal-note {
-      text-align: center;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 10.5px;
-      color: var(--ink-dim);
-      border-top: 1px solid var(--border);
-      padding-top: 12px;
-    }
+  .term-detail {
+    padding: 30px 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .term-url-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .term-url {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12.5px;
+    color: var(--tan);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .term-kpis {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .term-kpi {
+    padding: 14px 16px;
+    background: var(--bg);
+    border: 1px solid var(--hairline);
+    border-radius: 6px;
+  }
+  .term-kpi-val {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .term-kpi-lbl {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--ink-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-top: 4px;
+  }
+  .term-desc {
+    margin: 0;
+    font-size: 14px;
+    color: var(--ink-muted);
+    line-height: 1.65;
+  }
+  .term-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .term-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 18px;
+    border-top: 1px solid var(--hairline);
+  }
 
-    /* === RESPONSIVE === */
-    @media (max-width: 960px) {
-      .hero-grid, .story-grid { grid-template-columns: 1fr; gap: 36px; }
-      .hero { padding: 56px 0 64px; }
-      section { padding: 64px 0; }
+  /* =====================================================================
+     6. FAQ ACCORDION + ROLE-SELECTOR ACCESS CARD + FOOTER
+  ===================================================================== */
+  .faq-grid {
+    display: grid;
+    grid-template-columns: 0.78fr 1.22fr;
+    gap: 48px;
+    align-items: start;
+  }
+  .faq-list {
+    border-top: 1px solid var(--hairline);
+  }
+  .faq-item {
+    border-bottom: 1px solid var(--hairline);
+  }
+  .faq-q {
+    width: 100%;
+    text-align: left;
+    padding: 20px 0;
+    background: transparent;
+    border: none;
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    transition: color 0.15s ease;
+  }
+  .faq-q:hover { color: var(--tan); }
+  .faq-icon {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 16px;
+    color: var(--tan);
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+  }
+  .faq-item.open .faq-icon { transform: rotate(45deg); }
+  .faq-a {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.24s ease, padding 0.24s ease;
+    font-size: 13.5px;
+    color: var(--ink-muted);
+    line-height: 1.65;
+  }
+  .faq-item.open .faq-a {
+    max-height: 240px;
+    padding-bottom: 20px;
+  }
+
+  /* Access Card */
+  .access-section {
+    padding: 80px 0 92px;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .access-card {
+    background: var(--panel);
+    border: 1px solid var(--hairline-strong);
+    border-radius: 8px;
+    padding: 40px;
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: 44px;
+    align-items: start;
+  }
+  .form-group { margin-bottom: 18px; }
+  .form-label {
+    display: block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-muted);
+    margin-bottom: 8px;
+  }
+  .role-pills {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .role-pill {
+    padding: 10px 8px;
+    border-radius: 5px;
+    border: 1px solid var(--hairline-strong);
+    background: var(--bg);
+    color: var(--ink-muted);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    text-align: center;
+  }
+  .role-pill:hover { color: var(--ink); border-color: var(--tan-border); }
+  .role-pill.active {
+    background: var(--tan-soft);
+    border-color: var(--tan);
+    color: var(--tan);
+    font-weight: 600;
+  }
+  .form-input, .form-select {
+    width: 100%;
+    padding: 11px 13px;
+    border-radius: 5px;
+    border: 1px solid var(--hairline-strong);
+    background: var(--bg);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 13.5px;
+    outline: none;
+    transition: border-color 0.15s ease;
+  }
+  .form-input:focus, .form-select:focus { border-color: var(--tan); }
+  .form-input::placeholder { color: var(--ink-dim); }
+  .form-confirm {
+    display: none;
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: 5px;
+    background: var(--green-soft);
+    border: 1px solid rgba(52, 211, 153, 0.35);
+    color: var(--green);
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+  .form-confirm.show { display: block; }
+
+  /* Minimal Footer */
+  footer {
+    padding: 40px 0 48px;
+    font-size: 12.5px;
+    color: var(--ink-dim);
+  }
+  .footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+  .footer-links {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+  }
+  .footer-links a:hover { color: var(--tan); }
+
+  /* Responsive */
+  @media (max-width: 980px) {
+    .hero-grid,
+    .realities-grid,
+    .terminals-grid,
+    .faq-grid,
+    .access-card {
+      grid-template-columns: 1fr;
     }
-    @media (max-width: 780px) {
-      .indices-grid, .modal-grid { grid-template-columns: 1fr; }
-      .nav-links { display: none; }
-      .footer-inner { grid-template-columns: 1fr; text-align: left; }
-      .footer-mid, .footer-right { text-align: left; }
-    }
-    @media (max-width: 580px) {
-      .nav, .container { padding-left: 18px; padding-right: 18px; }
-      .arch-flow { grid-template-columns: 1fr; }
-      .connector-col { display: none; }
-      .connector-mobile { display: block; }
-    }
-  </style>
+    .coverage-grid { grid-template-columns: repeat(2, 1fr); }
+    .cov-cell { border-bottom: 1px solid var(--hairline); padding: 22px 16px; }
+    .cov-cell:first-child { padding-left: 16px; }
+    .cov-cell:nth-child(2n) { border-right: none; }
+    .pipeline-grid { grid-template-columns: repeat(2, 1fr); }
+    .pipe-step { border-bottom: 1px solid var(--hairline); }
+    .term-tabs { border-right: none; border-bottom: 1px solid var(--hairline); }
+    .nav-links { display: none; }
+  }
+  @media (max-width: 640px) {
+    .container { padding: 0 16px; }
+    section.block { padding: 64px 0; }
+    .hero { padding: 48px 0 56px; }
+    .coverage-grid, .pipeline-grid, .term-kpis, .role-pills { grid-template-columns: 1fr; }
+    .cov-cell, .pipe-step { border-right: none; }
+    .rp-row { grid-template-columns: 1fr; gap: 4px; }
+    .access-card { padding: 24px 20px; }
+    .topbar-inner { height: auto; padding: 12px 0; }
+  }
+</style>
 </head>
 <body>
 
-  <!-- NAVBAR -->
-  <div class="nav-wrap">
-    <nav class="nav">
-      <a href="#" class="brand">
-        <!-- North-Facing 3D Aerial Pyramid over Deep Red Compass Disc -->
-        <svg width="34" height="34" viewBox="0 0 40 40" fill="none" aria-label="Searsmont Risk Co. Emblem">
-          <circle cx="20" cy="21" r="15" fill="#7A2329" stroke="#D5B893" stroke-opacity="0.4" stroke-width="1.2"/>
-          <circle cx="20" cy="21" r="12.2" stroke="#D5B893" stroke-opacity="0.22" stroke-width="0.7" stroke-dasharray="2 2"/>
-          <polygon points="20,4 8,30 20,25" fill="#E5C9A3"/>
-          <polygon points="20,4 32,30 20,25" fill="#A88961"/>
-          <polygon points="8,30 20,25 32,30 20,33" fill="#5E4931" fill-opacity="0.85"/>
-          <line x1="20" y1="4" x2="20" y2="25" stroke="#FFF8EB" stroke-opacity="0.5" stroke-width="0.75"/>
-        </svg>
-        <span class="brand-name">Searsmont Risk Co.</span>
-      </a>
+<!-- =====================================================================
+     STICKY TOPBAR
+===================================================================== -->
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a href="#top" class="brand">
+      <!-- North-Facing 3D Faceted Tan Pyramid over Deep Red Compass Disc -->
+      <svg width="32" height="32" viewBox="0 0 40 40" fill="none" aria-label="Searsmont Risk Co. Emblem">
+        <circle cx="20" cy="21" r="15" fill="#7A2329" stroke="#D5B893" stroke-opacity="0.45" stroke-width="1.2"/>
+        <circle cx="20" cy="21" r="12.2" stroke="#D5B893" stroke-opacity="0.22" stroke-width="0.7" stroke-dasharray="2 2"/>
+        <polygon points="20,4 8,30 20,25" fill="#E5C9A3"/>
+        <polygon points="20,4 32,30 20,25" fill="#A88961"/>
+        <polygon points="8,30 20,25 32,30 20,33" fill="#5E4931" fill-opacity="0.85"/>
+        <line x1="20" y1="4" x2="20" y2="25" stroke="#FFF8EB" stroke-opacity="0.5" stroke-width="0.75"/>
+      </svg>
+      <span class="brand-wordmark">Searsmont Risk Co.</span>
+    </a>
 
-      <div class="nav-right">
-        <div class="nav-links">
-          <a href="#indices">Live Indices</a>
-          <a href="#story">Our Story</a>
-        </div>
-        <button type="button" class="btn-tan" data-open-access>Request Access</button>
-      </div>
+    <nav class="nav-links" aria-label="Primary Navigation">
+      <a href="#thesis">Thesis</a>
+      <a href="#methodology">Methodology</a>
+      <a href="#terminals">Terminals</a>
+      <a href="#faq">FAQ</a>
     </nav>
-  </div>
 
-  <!-- HERO -->
+    <div class="nav-cta">
+      <a href="#terminals" class="btn">Launch Terminals</a>
+      <a href="#access" class="btn btn-primary">Request Access</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- =====================================================================
+       1. SPLIT HERO + LIVE TELEMETRY CARD
+  ===================================================================== -->
   <section class="hero">
     <div class="container hero-grid">
       <div>
-        <div class="eyebrow">Pre-Bind Exposure Indices</div>
-        <h1>
-          Specialty risk.<br />
-          <span class="flourish">Mapped ahead of renewal.</span>
+        <div class="eyebrow">Entity-Resolved Underwriting Intelligence</div>
+        <h1 class="hero-h1">
+          Risk intelligence from <em>real operational filings.</em>
         </h1>
-        <p class="hero-lead">
-          Searsmont Risk Co. compiles pre-bind exposure signals and incumbent market timing across specialty verticals—giving producers a verified reason to call 90 to 120 days ahead of renewal.
+        <p class="hero-copy">
+          Searsmont cross-matches siloed federal and state regulatory databases to surface distressed commercial accounts 60–120 days before renewal. Every trigger is backed by verifiable primary filings—never black-box scores or scraped lead lists.
         </p>
         <div class="hero-actions">
-          <a href="#indices" class="btn-tan">Browse Live Indices &rarr;</a>
-          <a href="#story" class="btn-ghost">Our Story</a>
+          <a href="#terminals" class="btn btn-primary btn-lg">Explore Live Terminals</a>
+          <a href="#access" class="btn btn-lg">Request 10-Account Sample</a>
+        </div>
+        <div class="hero-meta">
+          <span>WA L&amp;I &bull; FMCSA &bull; OSHA &bull; FAA &bull; USDA &bull; FEMA</span>
         </div>
       </div>
 
-      <div class="arch-panel">
-        <div class="arch-eyebrow">Pre-Bind Architecture</div>
-        <div class="arch-title">
-          Fragmented records.
-          <span class="flourish">One account brief.</span>
+      <!-- Interactive Live Account Brief Preview Card -->
+      <div class="brief-card">
+        <div class="brief-topbar">
+          <span class="brief-label"><span class="live-dot"></span>Live Account Brief Preview</span>
+          <span class="mono" style="font-size:10px; color:var(--ink-dim);">MASKED SAMPLE</span>
         </div>
-
-        <div class="arch-flow">
-          <div class="signal-stack">
-            <div class="signal-box">
-              <div class="signal-k">Incumbent &amp; Timing</div>
-              <div class="signal-v">Carrier paper, primary limits &amp; X-dates</div>
-            </div>
-            <div class="signal-box">
-              <div class="signal-k">Safety &amp; Distress</div>
-              <div class="signal-v">Fleet incidents, inspections &amp; enforcement</div>
-            </div>
-            <div class="signal-box">
-              <div class="signal-k">Scale &amp; Footprint</div>
-              <div class="signal-v">Workforce proxies, awards &amp; schedules</div>
-            </div>
-            <div class="signal-box">
-              <div class="signal-k">Specialty &amp; E&amp;S</div>
-              <div class="signal-v">Surplus lines, CPL &amp; aviation certs</div>
-            </div>
-          </div>
-
-          <div class="connector-col" aria-hidden="true">
-            <svg class="connector-svg" viewBox="0 0 42 236" fill="none">
-              <!-- Outer top & bottom signal lines -->
-              <path d="M0 24 H14 Q20 24 20 30 V112 Q20 118 26 118 H38" stroke="#D5B893" stroke-opacity="0.7" stroke-width="1.3"/>
-              <path d="M0 212 H14 Q20 212 20 206 V124 Q20 118 26 118 H38" stroke="#D5B893" stroke-opacity="0.7" stroke-width="1.3"/>
-              <!-- Inner signal lines -->
-              <path d="M0 86 H14 Q20 86 20 92 V112" stroke="#D5B893" stroke-opacity="0.7" stroke-width="1.3"/>
-              <path d="M0 150 H14 Q20 150 20 144 V124" stroke="#D5B893" stroke-opacity="0.7" stroke-width="1.3"/>
-              <!-- Arrowhead -->
-              <path d="M33 113 L39 118 L33 123" stroke="#D5B893" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </div>
-          <div class="connector-mobile" aria-hidden="true">&darr;</div>
-
-          <div class="brief-out">
-            <div class="brief-eyebrow">Searsmont Risk Co.</div>
-            <div class="brief-title">Account Brief</div>
-            <ul class="brief-list">
-              <li>Verified decision-maker</li>
-              <li>Incumbent market &amp; X-date</li>
-              <li>Active exposure triggers</li>
-              <li>1-page Placement Brief PDF</li>
-            </ul>
-          </div>
+        <div class="brief-tabs" role="tablist" aria-label="Sample Account Verticals">
+          <button type="button" class="brief-tab active" data-brief="wa" role="tab" aria-selected="true">WA Contractor</button>
+          <button type="button" class="brief-tab" data-brief="auction" role="tab" aria-selected="false">U.S. Auction</button>
+          <button type="button" class="brief-tab" data-brief="rotor" role="tab" aria-selected="false">Rotorcraft</button>
         </div>
+        <div class="brief-body" id="heroBriefBody"></div>
       </div>
     </div>
   </section>
 
-  <!-- PLATFORM INDICES -->
-  <section class="indices-section" id="indices">
+  <!-- =====================================================================
+       2. LIVE INDEX COVERAGE STRIP
+  ===================================================================== -->
+  <section class="coverage-strip" aria-label="Live Index Coverage">
+    <div class="container coverage-grid">
+      <div class="cov-cell">
+        <div class="cov-val">11,536</div>
+        <div class="cov-label">WA Commercial Contractors</div>
+        <div class="cov-sub">L&amp;I &middot; PW &middot; FMCSA &middot; Form 5500 &middot; OSHA</div>
+      </div>
+      <div class="cov-cell">
+        <div class="cov-val">4,803</div>
+        <div class="cov-label">U.S. Auction Houses</div>
+        <div class="cov-sub">11 Live Boards &middot; USDA P&amp;S &middot; FEMA &middot; ATF FFL</div>
+      </div>
+      <div class="cov-cell">
+        <div class="cov-val">7,693</div>
+        <div class="cov-label">Rotorcraft &amp; Part 145 MROs</div>
+        <div class="cov-sub">FAA Registry &middot; Part 135 &middot; SDRs &middot; EAD/AD</div>
+      </div>
+      <div class="cov-cell">
+        <div class="cov-val tan">Zero</div>
+        <div class="cov-label">Black-Box Guessing</div>
+        <div class="cov-sub">100% Verifiable Primary Regulatory Filings</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       3. ONE RENEWAL DATE. FOUR DIFFERENT REALITIES.
+  ===================================================================== -->
+  <section class="block" id="thesis">
     <div class="container">
-      <div class="eyebrow">Platform Indices</div>
-      <h2 class="section-h2">
-        Specialty Exposure <span class="flourish">Indices.</span>
-      </h2>
+      <div class="eyebrow">One Renewal Date. Four Different Realities.</div>
+      <h2 class="section-title">A renewal date alone is not a signal.</h2>
       <p class="section-sub">
-        Live middle-market commercial indices built for underwriting desks and specialty producers.
+        Standard X-date lists treat a clean admitted renewal the same as an account walking into a 40% rate hike or non-renewal. Cross-agency operational clocks separate wasted cold calls from accounts that have to move.
       </p>
 
-      <div class="indices-grid">
-        <!-- WA Contractors (LIVE) -->
-        <article class="index-card is-live">
-          <div class="index-top">
-            <span class="pill-live">LIVE</span>
-            <span class="index-domain">ledger.searsmontrisk.com</span>
-          </div>
-          <h3>WA Commercial Contractor Index</h3>
-          <p class="index-desc">
-            Middle-market Washington contractors cross-matched across primary GL renewals, prevailing wage awards, fleet safety, headcount proxies, and OSHA enforcement.
-          </p>
-          <div class="index-meta">10,800+ Renewals &bull; 39 Counties &bull; 1-Page PDF</div>
-          <div class="index-foot">
-            <a href="https://ledger.searsmontrisk.com" class="btn-tan">Launch Index &rarr;</a>
-          </div>
-        </article>
-
-        <!-- Aviation (LIVE) -->
-        <article class="index-card is-live">
-          <div class="index-top">
-            <span class="pill-live">LIVE</span>
-            <span class="index-domain">aviation.searsmontrisk.com</span>
-          </div>
-          <h3>U.S. Rotorcraft &amp; Part 145 MRO Index</h3>
-          <p class="index-desc">
-            50-state turbine helicopter fleets and certificated repair stations cross-linked with directives, advisories, ground stations, and service difficulty filings.
-          </p>
-          <div class="index-meta">50 States &bull; Rotorcraft + MRO &bull; 1-Page PDF</div>
-          <div class="index-foot">
-            <a href="https://aviation.searsmontrisk.com" class="btn-tan">Launch Index &rarr;</a>
-          </div>
-        </article>
-
-        <!-- Texas E&S (IN PROGRESS) -->
-        <article class="index-card is-dev">
-          <div class="index-top">
-            <span class="pill-dev">IN PROGRESS</span>
-            <span class="index-domain">texas.searsmontrisk.com</span>
-          </div>
-          <h3>Texas Specialty E&amp;S Index</h3>
-          <p class="index-desc">
-            High-hazard Texas licensed trades spanning elevator contractors, water well drillers, electrical sign shops, and auto recyclers.
-          </p>
-          <div class="index-meta">3,500+ Licensed Entities &bull; E&amp;S Focus</div>
-          <div class="index-foot">
-            <span class="btn-dev">In Development</span>
-          </div>
-        </article>
-
-        <!-- Auction House (IN PROGRESS) -->
-        <article class="index-card is-dev">
-          <div class="index-top">
-            <span class="pill-dev">IN PROGRESS</span>
-            <span class="index-domain">auction.searsmontrisk.com</span>
-          </div>
-          <h3>U.S. Auction House Risk Index</h3>
-          <p class="index-desc">
-            National commercial auction house universe scored for operational scale, licensing posture, and specialty inland marine exposure.
-          </p>
-          <div class="index-meta">4,800+ Houses &bull; National Footprint</div>
-          <div class="index-foot">
-            <span class="btn-dev">In Development</span>
-          </div>
-        </article>
+      <div class="realities-grid">
+        <div class="reality-list" id="realityList" role="tablist" aria-label="Renewal Scenarios"></div>
+        <div class="reality-panel" id="realityPanel"></div>
       </div>
     </div>
   </section>
 
-  <!-- OUR STORY & OPERATING PRINCIPLES -->
-  <section class="story-section" id="story">
+  <!-- =====================================================================
+       4. 5-COLUMN PIPELINE STRIP
+  ===================================================================== -->
+  <section class="block" id="methodology">
     <div class="container">
-      <div class="story-grid">
-        <div>
-          <div class="eyebrow">Our Story</div>
-          <h2 class="section-h2">
-            Built from a spreadsheet,<br />
-            <span class="flourish">not a pitch deck.</span>
-          </h2>
-          <p class="story-copy">
-            Searsmont Risk Co. started with a single spreadsheet sent over by a commercial broker in California who wanted cleaner data on his target accounts. The first pass was useful, not remarkable. The second pass—cross-referencing public filings he had never seen—surfaced a hidden middle-market account with an off-the-charts workers' comp profile. He called it a whale. He also never bound it, because once you looked under the hood, the risk was borderline uninsurable. That single account became the thesis behind Searsmont: raw lead lists waste a producer's week, while pre-bind telemetry tells you which accounts are actually worth underwriting before you ever dial.
-          </p>
+      <div class="eyebrow">Methodology</div>
+      <h2 class="section-title">From siloed filings to placement-ready briefs.</h2>
+      <p class="section-sub">
+        Government registries do not talk to each other. Our resolution pipeline ingests raw statutory feeds, links legal entities across agencies, and isolates compound underwriting distress.
+      </p>
+
+      <div class="pipeline-grid">
+        <div class="pipe-step">
+          <div>
+            <div class="pipe-num">01 / INGEST</div>
+            <h3 class="pipe-title">Ingest</h3>
+            <p class="pipe-desc">Pull primary state &amp; federal registries weekly directly from statutory endpoints.</p>
+          </div>
+          <div class="signal-bars" aria-hidden="true">
+            <span class="lit" style="height:10px;"></span>
+            <span style="height:14px;"></span>
+            <span style="height:18px;"></span>
+            <span style="height:22px;"></span>
+            <span style="height:26px;"></span>
+          </div>
         </div>
 
-        <aside class="principles-card">
-          <div class="principles-head">Operating Principles</div>
-
-          <div class="principle-item">
-            <h3>1. Independent Data Publisher</h3>
-            <p>We arm specialty brokers and MGAs—we do not compete for retail agency of record.</p>
+        <div class="pipe-step">
+          <div>
+            <div class="pipe-num">02 / RESOLVE</div>
+            <h3 class="pipe-title">Resolve</h3>
+            <p class="pipe-desc">Deduplicate entities across L&amp;I, USDOT, FAA, OSHA, FEMA &amp; USDA rosters.</p>
           </div>
-
-          <div class="principle-item">
-            <h3>2. Locked Account Exclusivity</h3>
-            <p>Public indices stay locked; full decision-maker records unlock strictly for portal seats.</p>
+          <div class="signal-bars" aria-hidden="true">
+            <span class="lit" style="height:10px;"></span>
+            <span class="lit" style="height:15px;"></span>
+            <span style="height:18px;"></span>
+            <span style="height:22px;"></span>
+            <span style="height:26px;"></span>
           </div>
-
-          <div class="principle-item">
-            <h3>3. Underwriting-Ready Briefs</h3>
-            <p>Every record exports as a clean 1-page Placement Brief PDF ready for market submission.</p>
-          </div>
-        </aside>
-      </div>
-
-      <!-- Bottom CTA Banner -->
-      <div class="cta-banner">
-        <div>
-          <h3>Ready to inspect a live exposure index?</h3>
-          <p>Request portal credentials or sample Placement Briefs for your territory.</p>
         </div>
-        <button type="button" class="btn-tan" data-open-access>Request Access &rarr;</button>
+
+        <div class="pipe-step">
+          <div>
+            <div class="pipe-num">03 / SCORE CLOCKS</div>
+            <h3 class="pipe-title">Score Clocks</h3>
+            <p class="pipe-desc">Isolate accounts firing 2+ simultaneous operational or compliance triggers.</p>
+          </div>
+          <div class="signal-bars" aria-hidden="true">
+            <span class="lit" style="height:10px;"></span>
+            <span class="lit" style="height:15px;"></span>
+            <span class="lit" style="height:20px;"></span>
+            <span style="height:22px;"></span>
+            <span style="height:26px;"></span>
+          </div>
+        </div>
+
+        <div class="pipe-step">
+          <div>
+            <div class="pipe-num">04 / VERIFY</div>
+            <h3 class="pipe-title">Verify</h3>
+            <p class="pipe-desc">Attach statutory limits, carrier paper class, and incumbent agency profile.</p>
+          </div>
+          <div class="signal-bars" aria-hidden="true">
+            <span class="lit" style="height:10px;"></span>
+            <span class="lit" style="height:15px;"></span>
+            <span class="lit" style="height:20px;"></span>
+            <span class="lit" style="height:23px;"></span>
+            <span style="height:26px;"></span>
+          </div>
+        </div>
+
+        <div class="pipe-step">
+          <div>
+            <div class="pipe-num">05 / PLACE</div>
+            <h3 class="pipe-title">Place</h3>
+            <p class="pipe-desc">Export 1-page Placement Brief PDFs or copy-ready call-prep summaries.</p>
+          </div>
+          <div class="signal-bars" aria-hidden="true">
+            <span class="lit" style="height:10px;"></span>
+            <span class="lit" style="height:15px;"></span>
+            <span class="lit" style="height:20px;"></span>
+            <span class="lit" style="height:23px;"></span>
+            <span class="lit" style="height:26px;"></span>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- FOOTER -->
-  <footer>
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <svg width="24" height="24" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-          <circle cx="20" cy="21" r="15" fill="#7A2329" stroke="#D5B893" stroke-opacity="0.4" stroke-width="1.2"/>
-          <polygon points="20,4 8,30 20,25" fill="#E5C9A3"/>
-          <polygon points="20,4 32,30 20,25" fill="#A88961"/>
-          <polygon points="8,30 20,25 32,30 20,33" fill="#5E4931" fill-opacity="0.85"/>
-        </svg>
-        <span>Searsmont Risk Co.</span>
-      </div>
-      <div class="footer-mid">Searsmont Valley Management, LLC</div>
-      <div class="footer-right">
-        <a href="mailto:desk@searsmontrisk.com">desk@searsmontrisk.com</a>
+  <!-- =====================================================================
+       5. ONE RESOLUTION ENGINE. FOUR SPECIALTY TERMINALS.
+  ===================================================================== -->
+  <section class="block" id="terminals">
+    <div class="container">
+      <div class="eyebrow">Live Infrastructure</div>
+      <h2 class="section-title">One resolution engine. Four specialty terminals.</h2>
+      <p class="section-sub">
+        Each vertical runs on the same entity-resolution backbone, dark Esri geospatial layer, and slide-out Account Brief workflow—tailored to the exact regulatory clocks that move that market.
+      </p>
+
+      <div class="terminals-grid">
+        <div class="term-tabs" id="termTabs" role="tablist" aria-label="Specialty Terminals"></div>
+        <div class="term-detail" id="termDetail"></div>
       </div>
     </div>
-  </footer>
+  </section>
 
-  <!-- REQUEST ACCESS MODAL -->
-  <div class="modal-backdrop" id="accessModal" role="dialog" aria-modal="true" aria-labelledby="accessModalTitle">
-    <div class="access-modal">
-      <button type="button" class="modal-close" id="closeAccessModal" aria-label="Close modal">&times;</button>
-      <div class="modal-head">
-        <div class="modal-title">Searsmont Risk Co. — Portal Access</div>
-        <h3 class="modal-h3" id="accessModalTitle">Choose how you want to start</h3>
-        <p class="modal-sub">Test live unlocked briefs on three accounts of your choice, license a portal seat, or inquire about co-brokering.</p>
+  <!-- =====================================================================
+       6. FAQ ACCORDION
+  ===================================================================== -->
+  <section class="block" id="faq">
+    <div class="container faq-grid">
+      <div>
+        <div class="eyebrow">FAQ</div>
+        <h2 class="section-title">Before you request access.</h2>
+        <p class="section-sub">
+          Straight answers on data provenance, entity matching, and how territory access works for producers and MGAs.
+        </p>
       </div>
+      <div class="faq-list" id="faqList"></div>
+    </div>
+  </section>
 
-      <div class="modal-grid">
-        <div class="opt-card featured">
-          <div class="opt-k">Intro Trial</div>
-          <div class="opt-v">$1 / 3 Briefs</div>
-          <p class="opt-d">Pick three locked accounts from any live index and receive full unlocked contacts plus 1-page Placement Brief PDFs.</p>
-          <a href="mailto:desk@searsmontrisk.com?subject=Searsmont%20Risk%20Co.%20%E2%80%94%20%241%20Trial%20(3%20Placement%20Briefs)" class="btn-tan">Claim $1 Trial &rarr;</a>
+  <!-- =====================================================================
+       ROLE-SELECTOR ACCESS CARD
+  ===================================================================== -->
+  <section class="access-section" id="access">
+    <div class="container">
+      <div class="access-card">
+        <div>
+          <div class="eyebrow">Broker-First Onboarding</div>
+          <h2 class="section-title">Request territory access or a 10-account sample.</h2>
+          <p class="section-sub" style="margin-bottom:20px;">
+            We onboard independent commercial producers, agency principals, and specialty MGAs directly. Tell us your territory and vertical, and we will send a 10-account verified sample brief—no strings attached.
+          </p>
+          <div class="mono" style="font-size:11.5px; color:var(--ink-dim);">
+            Direct desk: <a href="mailto:searsmontrisk@gmail.com" style="color:var(--tan);">searsmontrisk@gmail.com</a>
+          </div>
         </div>
 
-        <div class="opt-card">
-          <div class="opt-k">Producer &amp; Desk</div>
-          <div class="opt-v">Portal Access</div>
-          <p class="opt-d">Monthly rolling account unlocks, full Pre-Bind Risk Analysis drawers, and filtered CSV exports for your territory.</p>
-          <a href="mailto:desk@searsmontrisk.com?subject=Searsmont%20Risk%20Co.%20%E2%80%94%20Portal%20Seat%20Inquiry" class="btn-ghost">Request Seat &rarr;</a>
-        </div>
+        <form id="accessForm">
+          <div class="form-group">
+            <label class="form-label">Select Your Role</label>
+            <div class="role-pills" id="rolePills">
+              <button type="button" class="role-pill active" data-role="Commercial Producer">Commercial Producer</button>
+              <button type="button" class="role-pill" data-role="Agency Principal">Agency Principal</button>
+              <button type="button" class="role-pill" data-role="MGA / Underwriter">MGA / Underwriter</button>
+            </div>
+          </div>
 
-        <div class="opt-card">
-          <div class="opt-k">Co-Broker &amp; MGA</div>
-          <div class="opt-v">Territory / Split</div>
-          <p class="opt-d">Full unlocked state or national indices for appointed MGA desks, or selective co-broker partnerships on specialty placements.</p>
-          <a href="mailto:desk@searsmontrisk.com?subject=Searsmont%20Risk%20Co.%20%E2%80%94%20Co-Broker%20%2F%20MGA%20Inquiry" class="btn-ghost">Inquire &rarr;</a>
-        </div>
-      </div>
+          <div class="form-group">
+            <label class="form-label" for="workEmail">Work Email</label>
+            <input type="email" id="workEmail" class="form-input" placeholder="producer@agency.com" required />
+          </div>
 
-      <div class="modal-note">
-        Previously unlocked accounts remain in your vault permanently. Direct inquiries: searsmontrisk@gmail.com
+          <div class="form-group">
+            <label class="form-label" for="targetVertical">Target Vertical</label>
+            <select id="targetVertical" class="form-select">
+              <option value="WA Commercial Contractors">WA Commercial Contractors (ledger.searsmontrisk.com)</option>
+              <option value="U.S. Auction Houses & Bailee">U.S. Auction Houses &amp; Bailee (auction.searsmontrisk.com)</option>
+              <option value="U.S. Rotorcraft & Part 145 MROs">U.S. Rotorcraft &amp; Part 145 MROs (aviation.searsmontrisk.com)</option>
+              <option value="Texas Specialty Contractors (Waitlist)">Texas Specialty Contractors (Waitlist)</option>
+              <option value="Multi-Vertical / MGA Desk">Multi-Vertical / MGA Desk</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">Request Access &rarr;</button>
+
+          <div class="form-confirm" id="formConfirm">
+            Draft email opened for <strong>searsmontrisk@gmail.com</strong>. If your mail client did not launch automatically, email us directly with your role and target vertical.
+          </div>
+        </form>
       </div>
+    </div>
+  </section>
+</main>
+
+<!-- =====================================================================
+     MINIMAL INSTITUTIONAL FOOTER
+===================================================================== -->
+<footer>
+  <div class="container footer-inner">
+    <div style="display:flex; align-items:center; gap:10px;">
+      <span class="disp" style="color:var(--tan); font-size:15px; font-weight:600;">Searsmont Risk Co.</span>
+      <span class="mono" style="font-size:11px;">&copy; 2026</span>
+    </div>
+    <div class="footer-links">
+      <a href="https://ledger.searsmontrisk.com" target="_blank" rel="noopener">WA Contractors</a>
+      <a href="https://auction.searsmontrisk.com" target="_blank" rel="noopener">U.S. Auctions</a>
+      <a href="https://aviation.searsmontrisk.com" target="_blank" rel="noopener">Aviation &amp; MRO</a>
+      <a href="mailto:searsmontrisk@gmail.com" style="color:var(--tan);">searsmontrisk@gmail.com</a>
     </div>
   </div>
+</footer>
 
-  <script>
-    (() => {
-      const modal = document.getElementById("accessModal");
-      const closeBtn = document.getElementById("closeAccessModal");
-      const openBtns = document.querySelectorAll("[data-open-access]");
+<script>
+(() => {
+  "use strict";
 
-      const openModal = () => modal.classList.add("open");
-      const closeModal = () => modal.classList.remove("open");
+  // =========================================================================
+  // 1. HERO LIVE ACCOUNT BRIEF PREVIEW DATA
+  // =========================================================================
+  const HERO_BRIEFS = {
+    wa: {
+      id: "WA-4108",
+      loc: "Seattle, WA · General & Heavy Civil",
+      badge: "3 CLOCKS ACTIVE",
+      kv1Label: "Primary GL & Paper",
+      kv1Val: "$2.0M GL (E&S)",
+      kv2Label: "Renewal Window",
+      kv2Val: "54d to X-Date",
+      clocks: [
+        { text: "25% FMCSA OOS", cls: "pill-coral" },
+        { text: "OSHA $18.4K", cls: "pill-coral" },
+        { text: "E&S Paper", cls: "pill-tan" }
+      ],
+      wedge: "Primary $2.0M E&S GL renews in 54 days against a 25% FMCSA vehicle OOS rate and $18.4K in active OSHA penalties. Lead with a pre-renewal corrective-action narrative and Umbrella attachment review before the incumbent goes to market."
+    },
+    auction: {
+      id: "AUC-1942",
+      loc: "Canton, OH · Commercial Estate & Equipment",
+      badge: "3 CLOCKS ACTIVE",
+      kv1Label: "Statutory Status",
+      kv1Val: "Lapsed OH ODA",
+      kv2Label: "Flood / Macro",
+      kv2Val: "Zone AE · Z+1.8",
+      clocks: [
+        { text: "FEMA SFHA Flood", cls: "pill-coral" },
+        { text: "Lapsed Bond", cls: "pill-coral" },
+        { text: "Ag Stress Z+1.8", cls: "pill-tan" }
+      ],
+      wedge: "Active commercial auction yard operating with a lapsed OH ODA license inside a FEMA SFHA flood zone amid regional grain-basis stress (Z+1.8). Pitch immediate E&O reinstatement, statutory surety bond, and consigned Bailee flood sublimits."
+    },
+    rotor: {
+      id: "CO-047R",
+      loc: "Colorado · Part 135 & Utility Fleet",
+      badge: "3 CLOCKS ACTIVE",
+      kv1Label: "Turbine Fleet",
+      kv1Val: "4 Turbines (AS350B3 · EC135)",
+      kv2Label: "Operating Cert",
+      kv2Val: "Part 135 · FCC Pt. 87",
+      clocks: [
+        { text: "FAA EAD Active", cls: "pill-coral" },
+        { text: "Part 135 Charter", cls: "pill-tan" },
+        { text: "FCC Pt. 87", cls: "pill-tan" }
+      ],
+      wedge: "4-turbine rotorcraft fleet (AS350B3 · EC135) carrying an active FAA Emergency Airworthiness Directive and Part 135 charter ops. Open with Hull/Liability renewal benchmarking, AOG deductible structure, and logbook compliance prep."
+    }
+  };
 
-      openBtns.forEach(btn => btn.addEventListener("click", openModal));
-      closeBtn.addEventListener("click", closeModal);
-      modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
-      document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
-    })();
-  </script>
+  function renderHeroBrief(key) {
+    const b = HERO_BRIEFS[key];
+    const body = document.getElementById("heroBriefBody");
+    body.classList.add("fading");
+    setTimeout(() => {
+      body.innerHTML = `
+        <div class="brief-head">
+          <div>
+            <div class="brief-id">🔒 ${b.id}</div>
+            <div class="brief-loc">${b.loc}</div>
+          </div>
+          <span class="pill pill-coral">${b.badge}</span>
+        </div>
+        <div class="brief-kv">
+          <div>
+            <div class="kv-k">${b.kv1Label}</div>
+            <div class="kv-v">${b.kv1Val}</div>
+          </div>
+          <div>
+            <div class="kv-k">${b.kv2Label}</div>
+            <div class="kv-v" style="color:var(--tan);">${b.kv2Val}</div>
+          </div>
+        </div>
+        <div class="brief-clocks">
+          ${b.clocks.map(c => `<span class="pill ${c.cls}">${c.text}</span>`).join("")}
+        </div>
+        <div class="brief-wedge">
+          <div class="brief-wedge-h">"Why Now:" Broker Wedge</div>
+          <p>${b.wedge}</p>
+        </div>
+      `;
+      body.classList.remove("fading");
+    }, 110);
+  }
 
+  document.querySelectorAll(".brief-tab").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".brief-tab").forEach(t => {
+        t.classList.remove("active");
+        t.setAttribute("aria-selected", "false");
+      });
+      btn.classList.add("active");
+      btn.setAttribute("aria-selected", "true");
+      renderHeroBrief(btn.dataset.brief);
+    });
+  });
+  renderHeroBrief("wa");
+
+  // =========================================================================
+  // 3. ONE RENEWAL DATE. FOUR DIFFERENT REALITIES.
+  // =========================================================================
+  const REALITIES = [
+    {
+      num: "01",
+      title: "Clean Admitted Renewal",
+      sub: "Low Friction · Standard X-Date",
+      posture: "Stable Admitted Market — Incumbent likely retains on flat-to-modest renewal.",
+      postureBadge: { text: "LOW FRICTION", cls: "pill-green" },
+      clocks: [{ text: "60d X-Date Only", cls: "pill" }],
+      wedge: "No FMCSA, OSHA, or statutory distress flags. Competing purely on price against an entrenched admitted carrier yields low hit ratios.",
+      action: "Deprioritize for cold outreach; keep in passive annual monitoring."
+    },
+    {
+      num: "02",
+      title: "Fleet Distress Stack",
+      sub: "25% FMCSA OOS + 60d X-Date",
+      posture: "High Rate-Hike / Non-Renewal Risk — Standard Auto & Umbrella markets pulling back.",
+      postureBadge: { text: "HIGH PRIORITY", cls: "pill-coral" },
+      clocks: [
+        { text: "25% FMCSA OOS", cls: "pill-coral" },
+        { text: "60d X-Date", cls: "pill-tan" },
+        { text: "E&S / Buffer Layer", cls: "pill-tan" }
+      ],
+      wedge: "Elevated Vehicle OOS rate triggers automatic underwriting scrutiny on Commercial Auto and Excess attachment points before renewal quotes are released.",
+      action: "Dial 60–90 days out with a pre-bind fleet safety narrative and E&S remarketing plan."
+    },
+    {
+      num: "03",
+      title: "Statutory & Flood Exposure",
+      sub: "Lapsed License + FEMA SFHA",
+      posture: "Active Compliance & Bailee Gap — Standard property/BOP forms exclude flood sublimits.",
+      postureBadge: { text: "COMPLIANCE WEDGE", cls: "pill-coral" },
+      clocks: [
+        { text: "Lapsed State License", cls: "pill-coral" },
+        { text: "FEMA SFHA Zone", cls: "pill-coral" },
+        { text: "Statutory Surety", cls: "pill-tan" }
+      ],
+      wedge: "Operating a commercial yard in a Special Flood Hazard Area with a lapsed board status creates immediate E&O, custodial bond, and consigned-goods exposure.",
+      action: "Lead with statutory bond reinstatement and dedicated Inland Marine / Bailee flood coverage."
+    },
+    {
+      num: "04",
+      title: "Airframe Directive Pressure",
+      sub: "Active FAA EAD + Part 135",
+      posture: "Elevated Hull & Liability Scrutiny — Repetitive inspection & AOG exposure.",
+      postureBadge: { text: "SPECIALTY HULL", cls: "pill-coral" },
+      clocks: [
+        { text: "FAA EAD Active", cls: "pill-coral" },
+        { text: "Part 135 Charter", cls: "pill-tan" },
+        { text: "Twin-Turbine", cls: "pill-tan" }
+      ],
+      wedge: "Emergency Airworthiness Directives on commercial turbine rotorcraft force underwriters to review maintenance reserves, MRO sign-offs, and hull deductibles.",
+      action: "Approach ahead of renewal with directive-aware submission prep and in-state Part 145 MRO verification."
+    }
+  ];
+
+  let activeReality = 1; // Default to Fleet Distress Stack for immediate punch
+
+  function renderRealities() {
+    const listEl = document.getElementById("realityList");
+    const panelEl = document.getElementById("realityPanel");
+
+    listEl.innerHTML = REALITIES.map((r, idx) => `
+      <button type="button" class="reality-row ${idx === activeReality ? "active" : ""}" data-ridx="${idx}" role="tab" aria-selected="${idx === activeReality}">
+        <div>
+          <div style="display:flex; align-items:center;">
+            <span class="reality-num">${r.num} /</span>
+            <span class="reality-title">${r.title}</span>
+          </div>
+          <div class="reality-sub">${r.sub}</div>
+        </div>
+        <span class="reality-arrow">&rarr;</span>
+      </button>
+    `).join("");
+
+    const cur = REALITIES[activeReality];
+    panelEl.innerHTML = `
+      <div>
+        <div class="rp-head">
+          <div>
+            <div class="mono" style="font-size:10px; color:var(--tan); letter-spacing:0.08em; text-transform:uppercase;">SCENARIO ${cur.num} TELEMETRY</div>
+            <div style="font-size:17px; font-weight:600; color:var(--ink); margin-top:3px;">${cur.title}</div>
+          </div>
+          <span class="pill ${cur.postureBadge.cls}">${cur.postureBadge.text}</span>
+        </div>
+
+        <div class="rp-row">
+          <div class="rp-k">Market Posture</div>
+          <div class="rp-v">${cur.posture}</div>
+        </div>
+        <div class="rp-row">
+          <div class="rp-k">Active Clocks</div>
+          <div class="rp-v" style="display:flex; flex-wrap:wrap; gap:6px;">
+            ${cur.clocks.map(c => `<span class="pill ${c.cls}">${c.text}</span>`).join("")}
+          </div>
+        </div>
+        <div class="rp-row">
+          <div class="rp-k">Coverage Wedge</div>
+          <div class="rp-v" style="color:var(--ink-muted);">${cur.wedge}</div>
+        </div>
+        <div class="rp-row">
+          <div class="rp-k">Recommended Action</div>
+          <div class="rp-v" style="color:var(--tan); font-weight:500;">${cur.action}</div>
+        </div>
+      </div>
+    `;
+
+    listEl.querySelectorAll(".reality-row").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeReality = Number(btn.dataset.ridx);
+        renderRealities();
+      });
+    });
+  }
+  renderRealities();
+
+  // =========================================================================
+  // 5. FOUR SPECIALTY TERMINALS SHOWCASE
+  // =========================================================================
+  const TERMINALS = [
+    {
+      num: "01",
+      name: "WA Commercial Contractors",
+      status: "LIVE",
+      live: true,
+      url: "https://ledger.searsmontrisk.com",
+      urlLabel: "ledger.searsmontrisk.com",
+      kpis: [
+        { val: "11,536", lbl: "Active Renewals" },
+        { val: "39", lbl: "WA Counties" },
+        { val: "6", lbl: "Federal & State Feeds" }
+      ],
+      pills: [
+        { text: "WA L&I X-Dates", cls: "pill-tan" },
+        { text: "FMCSA OOS / Crashes", cls: "pill-coral" },
+        { text: "OSHA / WA DOSH", cls: "pill-coral" },
+        { text: "Public Works Vol", cls: "pill-tan" },
+        { text: "Form 5500", cls: "pill" },
+        { text: "Asbestos / CPL", cls: "pill" }
+      ],
+      desc: "Isolates Washington middle-market contractors ($1M–$9.9M GL) firing compound distress clocks across Public Works awards, USDOT fleet safety, ERISA headcount, and OSHA enforcement—complete with incumbent carrier, agency, and 1-click Placement Brief PDFs.",
+      cta: "Open Live Terminal →"
+    },
+    {
+      num: "02",
+      name: "U.S. Auction Houses & Bailee",
+      status: "LIVE",
+      live: true,
+      url: "https://auction.searsmontrisk.com",
+      urlLabel: "auction.searsmontrisk.com",
+      kpis: [
+        { val: "4,803", lbl: "Auction Houses" },
+        { val: "11", lbl: "Live State Boards" },
+        { val: "50", lbl: "States Geocoded" }
+      ],
+      pills: [
+        { text: "Lapsed Licenses", cls: "pill-coral" },
+        { text: "FEMA SFHA Flood", cls: "pill-coral" },
+        { text: "USDA P&S Bonds", cls: "pill-tan" },
+        { text: "Ag Stress (Z≥1.5)", cls: "pill-coral" },
+        { text: "ATF FFL", cls: "pill-tan" },
+        { text: "USDOT Fleets", cls: "pill" }
+      ],
+      desc: "National commercial auction house index built for Inland Marine, Bailee, Surety, and E&O producers. Flags lapsed state licenses, FEMA flood-zone yards, USDA livestock bonds, and regional grain-basis liquidation stress.",
+      cta: "Open Live Terminal →"
+    },
+    {
+      num: "03",
+      name: "U.S. Rotorcraft & Part 145 MROs",
+      status: "LIVE",
+      live: true,
+      url: "https://aviation.searsmontrisk.com",
+      urlLabel: "aviation.searsmontrisk.com",
+      kpis: [
+        { val: "3,703", lbl: "Rotorcraft Fleets" },
+        { val: "3,990", lbl: "Part 145 MROs" },
+        { val: "50", lbl: "States Covered" }
+      ],
+      pills: [
+        { text: "FAA EAD / AD Active", cls: "pill-coral" },
+        { text: "Part 135 Charter", cls: "pill-tan" },
+        { text: "Restricted / SPM", cls: "pill-coral" },
+        { text: "2024–26 MRO SDRs", cls: "pill-coral" },
+        { text: "FCC Part 87", cls: "pill-tan" },
+        { text: "EASA / TCCA", cls: "pill-green" }
+      ],
+      desc: "Mid-market commercial turbine helicopter fleets and FAA Part 145 repair stations cross-matched against active Emergency Directives, Service Difficulty Reports, and in-state operator-to-MRO links for Hull, Liability, and Hangarkeepers placement.",
+      cta: "Open Live Terminal →"
+    },
+    {
+      num: "04",
+      name: "Texas Specialty Contractors",
+      status: "IN PROGRESS",
+      live: false,
+      url: "#access",
+      urlLabel: "texas.searsmontrisk.com",
+      kpis: [
+        { val: "TDLR", lbl: "State Licensing" },
+        { val: "FMCSA", lbl: "Fleet Safety" },
+        { val: "OSHA", lbl: "Enforcement" }
+      ],
+      pills: [
+        { text: "TX TDLR Trades", cls: "pill-tan" },
+        { text: "FMCSA OOS / Crashes", cls: "pill-coral" },
+        { text: "OSHA Penalties", cls: "pill-coral" },
+        { text: "E&S / Surplus Wedge", cls: "pill-tan" }
+      ],
+      desc: "Expanding the WA contractor resolution engine into Texas commercial trades—combining TDLR licensing, USDOT fleet safety, and federal OSHA enforcement for high-growth Texas E&S and middle-market brokers.",
+      cta: "Join Waitlist →"
+    }
+  ];
+
+  let activeTerm = 0;
+
+  function renderTerminals() {
+    const tabsEl = document.getElementById("termTabs");
+    const detailEl = document.getElementById("termDetail");
+
+    tabsEl.innerHTML = TERMINALS.map((t, idx) => `
+      <button type="button" class="term-tab ${idx === activeTerm ? "active" : ""}" data-tidx="${idx}" role="tab" aria-selected="${idx === activeTerm}">
+        <div class="term-tab-top">
+          <span class="term-num">${t.num}</span>
+          <span class="term-status ${t.live ? "live" : "wip"}">${t.status}</span>
+        </div>
+        <div class="term-name">${t.name}</div>
+      </button>
+    `).join("");
+
+    const cur = TERMINALS[activeTerm];
+    const extAttrs = cur.live ? `target="_blank" rel="noopener"` : "";
+
+    detailEl.innerHTML = `
+      <div>
+        <div class="term-url-row">
+          <span class="term-url">
+            <span class="live-dot" style="background:${cur.live ? "var(--green)" : "var(--tan)"}; box-shadow:none;"></span>
+            ${cur.urlLabel}
+          </span>
+          <span class="term-status ${cur.live ? "live" : "wip"}">${cur.status}</span>
+        </div>
+
+        <div class="term-kpis" style="margin:22px 0;">
+          ${cur.kpis.map(k => `
+            <div class="term-kpi">
+              <div class="term-kpi-val">${k.val}</div>
+              <div class="term-kpi-lbl">${k.lbl}</div>
+            </div>
+          `).join("")}
+        </div>
+
+        <p class="term-desc" style="margin-bottom:18px;">${cur.desc}</p>
+
+        <div class="term-pills">
+          ${cur.pills.map(p => `<span class="pill ${p.cls}">${p.text}</span>`).join("")}
+        </div>
+      </div>
+
+      <div class="term-foot">
+        <span class="mono" style="font-size:11px; color:var(--ink-dim);">Dark Esri Map &middot; Account Brief Drawer &middot; PDF Export</span>
+        <a href="${cur.url}" ${extAttrs} class="btn ${cur.live ? "btn-primary" : ""}">${cur.cta}</a>
+      </div>
+    `;
+
+    tabsEl.querySelectorAll(".term-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeTerm = Number(btn.dataset.tidx);
+        renderTerminals();
+      });
+    });
+  }
+  renderTerminals();
+
+  // =========================================================================
+  // 6. FAQ ACCORDION
+  // =========================================================================
+  const FAQS = [
+    {
+      q: "Is this a predictive model?",
+      a: "No. We do not sell black-box scores or guessed loss-ratio predictions. Searsmont Risk is a leading-indicator detection engine—every flag is a hard, verifiable regulatory fact (an FMCSA Out-of-Service spike, an OSHA penalty, a lapsed state bond, or an active FAA Emergency Directive) pulled directly from primary agency filings."
+    },
+    {
+      q: "How are entities matched across agencies?",
+      a: "We normalize legal names, DBAs, physical addresses, and license identifiers across state licensing boards, USDOT/FMCSA, OSHA/DOSH, DOL Form 5500, FAA registries, USDA, and FEMA flood layers so a single company's operational clocks reconcile onto one Account Brief."
+    },
+    {
+      q: "How is account exclusivity handled?",
+      a: "Public indexes mask entity names, principals, tail numbers, and direct contact details. Unlocked accounts remain permanently in your desk's vault, and we cap Producer and Desk seats by territory so you aren't dialing the same 10 accounts as every broker down the street."
+    },
+    {
+      q: "What comes in a Placement Brief PDF?",
+      a: "Each 1-page executive PDF includes the account's verified coverage/licensing profile, active operational triggers, fleet/safety or statutory enforcement metrics, decision-maker contact details, and a dynamic 'Why Now:' underwriting conversation wedge."
+    },
+    {
+      q: "How do territory trials work?",
+      a: "Request a 10-account sample below with your target vertical and state. We will send 10 unmasked, verified Placement Briefs matching your appetite so you can test the data on real calls before committing to a monthly desk seat."
+    }
+  ];
+
+  const faqList = document.getElementById("faqList");
+  faqList.innerHTML = FAQS.map((f, idx) => `
+    <div class="faq-item ${idx === 0 ? "open" : ""}">
+      <button type="button" class="faq-q" aria-expanded="${idx === 0}">
+        <span>${f.q}</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">${f.a}</div>
+    </div>
+  `).join("");
+
+  faqList.querySelectorAll(".faq-q").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const item = btn.closest(".faq-item");
+      const isOpen = item.classList.contains("open");
+      faqList.querySelectorAll(".faq-item").forEach(el => {
+        el.classList.remove("open");
+        el.querySelector(".faq-q").setAttribute("aria-expanded", "false");
+      });
+      if (!isOpen) {
+        item.classList.add("open");
+        btn.setAttribute("aria-expanded", "true");
+      }
+    });
+  });
+
+  // =========================================================================
+  // ROLE-SELECTOR ACCESS FORM
+  // =========================================================================
+  let selectedRole = "Commercial Producer";
+
+  document.querySelectorAll(".role-pill").forEach(pill => {
+    pill.addEventListener("click", () => {
+      document.querySelectorAll(".role-pill").forEach(p => p.classList.remove("active"));
+      pill.classList.add("active");
+      selectedRole = pill.dataset.role;
+    });
+  });
+
+  document.getElementById("accessForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const email = document.getElementById("workEmail").value.trim();
+    const vertical = document.getElementById("targetVertical").value;
+    if (!email) return;
+
+    const subject = `Searsmont Risk Access / 10-Account Sample — ${vertical}`;
+    const body = [
+      "Hi Searsmont Risk,",
+      "",
+      `Role: ${selectedRole}`,
+      `Work Email: ${email}`,
+      `Target Vertical: ${vertical}`,
+      "",
+      "I'd like to request a 10-account sample brief / territory walkthrough."
+    ].join("\n");
+
+    const mailtoUrl = `mailto:searsmontrisk@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = mailtoUrl;
+
+    document.getElementById("formConfirm").classList.add("show");
+  });
+})();
+</script>
 </body>
 </html>
