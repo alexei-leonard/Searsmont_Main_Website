@@ -940,6 +940,8 @@
     .cov-cell:nth-child(2n) { border-right: none; }
     .pipeline-grid { grid-template-columns: repeat(2, 1fr); }
     .pipe-step { border-bottom: 1px solid var(--hairline); }
+    .pipe-step:nth-child(2n) { border-right: none; }
+    .pipe-step:last-child { grid-column: 1 / -1; border-right: none; border-bottom: none; }
     .term-tabs { border-right: none; border-bottom: 1px solid var(--hairline); }
     .nav-links { display: none; }
   }
@@ -949,9 +951,14 @@
     .hero { padding: 48px 0 56px; }
     .coverage-grid, .pipeline-grid, .term-kpis, .role-pills { grid-template-columns: 1fr; }
     .cov-cell, .pipe-step { border-right: none; }
+    .pipe-step:last-child { grid-column: auto; }
     .rp-row { grid-template-columns: 1fr; gap: 4px; }
     .access-card { padding: 24px 20px; }
-    .topbar-inner { height: auto; padding: 12px 0; }
+    .topbar-inner { height: auto; padding: 12px 0; gap: 10px; }
+    .brand { gap: 8px; }
+    .brand-wordmark { font-size: 17px; }
+    .nav-cta-secondary { display: none; }
+    .nav-cta .btn { padding: 7px 12px; font-size: 12px; }
   }
 </style>
 </head>
@@ -983,7 +990,7 @@
     </nav>
 
     <div class="nav-cta">
-      <a href="#terminals" class="btn">Launch Terminals</a>
+      <a href="#terminals" class="btn nav-cta-secondary">Launch Terminals</a>
       <a href="#access" class="btn btn-primary">Request Access</a>
     </div>
   </div>
@@ -1008,7 +1015,7 @@
           <a href="#access" class="btn btn-lg">Request 10-Account Sample</a>
         </div>
         <div class="hero-meta">
-          <span>WA L&amp;I &bull; FMCSA &bull; OSHA &bull; FAA &bull; USDA &bull; FEMA</span>
+          <span>WA L&amp;I &bull; TX TDLR &bull; FMCSA &bull; OSHA &bull; DOL WHD &bull; EPA ECHO &bull; FAA &bull; USDA &bull; FEMA</span>
         </div>
       </div>
 
@@ -1034,7 +1041,7 @@
   <section class="coverage-strip" aria-label="Live Index Coverage">
     <div class="container coverage-grid">
       <div class="cov-cell">
-        <div class="cov-val">11,536</div>
+        <div class="cov-val">12,938</div>
         <div class="cov-label">WA Commercial Contractors</div>
         <div class="cov-sub">L&amp;I &middot; PW &middot; FMCSA &middot; Form 5500 &middot; OSHA</div>
       </div>
@@ -1046,12 +1053,12 @@
       <div class="cov-cell">
         <div class="cov-val">7,693</div>
         <div class="cov-label">Rotorcraft &amp; Part 145 MROs</div>
-        <div class="cov-sub">FAA Registry &middot; Part 135 &middot; SDRs &middot; EAD/AD</div>
+        <div class="cov-sub">3,703 Fleets + 3,990 MROs &middot; FAA &middot; SDRs &middot; EAD</div>
       </div>
       <div class="cov-cell">
-        <div class="cov-val tan">Zero</div>
-        <div class="cov-label">Black-Box Guessing</div>
-        <div class="cov-sub">100% Verifiable Primary Regulatory Filings</div>
+        <div class="cov-val tan">5 Live</div>
+        <div class="cov-label">Specialty Broker Terminals</div>
+        <div class="cov-sub">Incl. 3,543 TX TDLR &middot; 127 Compound Hospitality</div>
       </div>
     </div>
   </section>
@@ -1165,14 +1172,14 @@
   </section>
 
   <!-- =====================================================================
-       5. ONE RESOLUTION ENGINE. FOUR SPECIALTY TERMINALS.
+       5. ONE RESOLUTION ENGINE. FIVE SPECIALTY TERMINALS.
   ===================================================================== -->
   <section class="block" id="terminals">
     <div class="container">
       <div class="eyebrow">Live Infrastructure</div>
-      <h2 class="section-title">One resolution engine. Four specialty terminals.</h2>
+      <h2 class="section-title">One resolution engine. Five specialty terminals.</h2>
       <p class="section-sub">
-        Each vertical runs on the same entity-resolution backbone, dark Esri geospatial layer, and slide-out Account Brief workflow—tailored to the exact regulatory clocks that move that market.
+        Each vertical runs on the same server-gated entity-resolution backbone and slide-out Account Brief workflow—tailored to the exact regulatory clocks that move that market.
       </p>
 
       <div class="terminals-grid">
@@ -1202,6 +1209,7 @@
        ROLE-SELECTOR ACCESS CARD
   ===================================================================== -->
   <section class="access-section" id="access">
+    <span id="request-access" style="position:relative; top:-80px;"></span>
     <div class="container">
       <div class="access-card">
         <div>
@@ -1236,7 +1244,8 @@
               <option value="WA Commercial Contractors">WA Commercial Contractors (ledger.searsmontrisk.com)</option>
               <option value="U.S. Auction Houses & Bailee">U.S. Auction Houses &amp; Bailee (auction.searsmontrisk.com)</option>
               <option value="U.S. Rotorcraft & Part 145 MROs">U.S. Rotorcraft &amp; Part 145 MROs (aviation.searsmontrisk.com)</option>
-              <option value="Texas Specialty Contractors (Waitlist)">Texas Specialty Contractors (Waitlist)</option>
+              <option value="U.S. Hospitality Compound Risk">U.S. Hospitality Compound Risk (hospitality.searsmontrisk.com)</option>
+              <option value="Texas Specialty E&S Contractors">Texas Specialty E&amp;S Contractors (texas.searsmontrisk.com)</option>
               <option value="Multi-Vertical / MGA Desk">Multi-Vertical / MGA Desk</option>
             </select>
           </div>
@@ -1265,6 +1274,8 @@
       <a href="https://ledger.searsmontrisk.com" target="_blank" rel="noopener">WA Contractors</a>
       <a href="https://auction.searsmontrisk.com" target="_blank" rel="noopener">U.S. Auctions</a>
       <a href="https://aviation.searsmontrisk.com" target="_blank" rel="noopener">Aviation &amp; MRO</a>
+      <a href="https://hospitality.searsmontrisk.com" target="_blank" rel="noopener">Hospitality</a>
+      <a href="https://texas.searsmontrisk.com" target="_blank" rel="noopener">Texas E&amp;S</a>
       <a href="mailto:searsmontrisk@gmail.com" style="color:var(--tan);">searsmontrisk@gmail.com</a>
     </div>
   </div>
@@ -1333,7 +1344,7 @@
       body.innerHTML = `
         <div class="brief-head">
           <div>
-            <div class="brief-id">🔒 ${b.id}</div>
+            <div class="brief-id"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--tan);" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>${b.id}</div>
             <div class="brief-loc">${b.loc}</div>
           </div>
           <span class="pill pill-coral">${b.badge}</span>
@@ -1492,7 +1503,7 @@
   renderRealities();
 
   // =========================================================================
-  // 5. FOUR SPECIALTY TERMINALS SHOWCASE
+  // 5. FIVE SPECIALTY TERMINALS SHOWCASE
   // =========================================================================
   const TERMINALS = [
     {
@@ -1503,7 +1514,7 @@
       url: "https://ledger.searsmontrisk.com",
       urlLabel: "ledger.searsmontrisk.com",
       kpis: [
-        { val: "11,536", lbl: "Active Renewals" },
+        { val: "12,938", lbl: "Active Renewals" },
         { val: "39", lbl: "WA Counties" },
         { val: "6", lbl: "Federal & State Feeds" }
       ],
@@ -1516,6 +1527,7 @@
         { text: "Asbestos / CPL", cls: "pill" }
       ],
       desc: "Isolates Washington middle-market contractors ($1M–$9.9M GL) firing compound distress clocks across Public Works awards, USDOT fleet safety, ERISA headcount, and OSHA enforcement—complete with incumbent carrier, agency, and 1-click Placement Brief PDFs.",
+      features: "Dark Esri Map &middot; Account Brief Drawer &middot; Placement Brief PDF",
       cta: "Open Live Terminal →"
     },
     {
@@ -1539,6 +1551,7 @@
         { text: "USDOT Fleets", cls: "pill" }
       ],
       desc: "National commercial auction house index built for Inland Marine, Bailee, Surety, and E&O producers. Flags lapsed state licenses, FEMA flood-zone yards, USDA livestock bonds, and regional grain-basis liquidation stress.",
+      features: "Dark Esri Map &middot; Account Brief Drawer &middot; Placement Brief PDF",
       cta: "Open Live Terminal →"
     },
     {
@@ -1551,7 +1564,7 @@
       kpis: [
         { val: "3,703", lbl: "Rotorcraft Fleets" },
         { val: "3,990", lbl: "Part 145 MROs" },
-        { val: "50", lbl: "States Covered" }
+        { val: "7,693", lbl: "Total FAA Entities" }
       ],
       pills: [
         { text: "FAA EAD / AD Active", cls: "pill-coral" },
@@ -1562,28 +1575,53 @@
         { text: "EASA / TCCA", cls: "pill-green" }
       ],
       desc: "Mid-market commercial turbine helicopter fleets and FAA Part 145 repair stations cross-matched against active Emergency Directives, Service Difficulty Reports, and in-state operator-to-MRO links for Hull, Liability, and Hangarkeepers placement.",
+      features: "Dark Esri Map &middot; Account Brief Drawer &middot; MRO Direct Contacts",
       cta: "Open Live Terminal →"
     },
     {
       num: "04",
-      name: "Texas Specialty Contractors",
-      status: "IN PROGRESS",
-      live: false,
-      url: "#access",
-      urlLabel: "texas.searsmontrisk.com",
+      name: "U.S. Hospitality Compound Risk",
+      status: "LIVE",
+      live: true,
+      url: "https://hospitality.searsmontrisk.com",
+      urlLabel: "hospitality.searsmontrisk.com",
       kpis: [
-        { val: "TDLR", lbl: "State Licensing" },
-        { val: "FMCSA", lbl: "Fleet Safety" },
-        { val: "OSHA", lbl: "Enforcement" }
+        { val: "127", lbl: "Unique Facilities" },
+        { val: "3", lbl: "Federal Agencies" },
+        { val: "33", lbl: "FLSA Repeat Violators" }
       ],
       pills: [
-        { text: "TX TDLR Trades", cls: "pill-tan" },
-        { text: "FMCSA OOS / Crashes", cls: "pill-coral" },
-        { text: "OSHA Penalties", cls: "pill-coral" },
-        { text: "E&S / Surplus Wedge", cls: "pill-tan" }
+        { text: "EPA ECHO CWA", cls: "pill-coral" },
+        { text: "OSHA Serious / Catastrophe", cls: "pill-coral" },
+        { text: "FLSA Child Labor", cls: "pill-coral" },
+        { text: "DOL Back Wages & CMP", cls: "pill-tan" },
+        { text: "Multi-Case Repeat", cls: "pill-tan" }
       ],
-      desc: "Expanding the WA contractor resolution engine into Texas commercial trades—combining TDLR licensing, USDOT fleet safety, and federal OSHA enforcement for high-growth Texas E&S and middle-market brokers.",
-      cta: "Join Waitlist →"
+      desc: "Entity-resolved hospitality, resort, and food-service operators with overlapping OSHA workplace citations, DOL Wage & Hour enforcement, child-labor violations, and EPA ECHO Clean Water Act noncompliance for Workers' Comp, EPLI, and Environmental PLL placement.",
+      features: "Dark Esri Bubble Map &middot; Account Brief Drawer &middot; Producer Pitch Brief",
+      cta: "Open Live Terminal →"
+    },
+    {
+      num: "05",
+      name: "Texas Specialty E&S Contractors",
+      status: "LIVE",
+      live: true,
+      url: "https://texas.searsmontrisk.com",
+      urlLabel: "texas.searsmontrisk.com",
+      kpis: [
+        { val: "3,543", lbl: "TX TDLR Accounts" },
+        { val: "0–90d", lbl: "Renewal Clocks" },
+        { val: "County", lbl: "Statewide Coverage" }
+      ],
+      pills: [
+        { text: "TX TDLR Licensing", cls: "pill-tan" },
+        { text: "30d / 90d Renewal Clocks", cls: "pill-coral" },
+        { text: "County-Level Filtering", cls: "pill-tan" },
+        { text: "E&S / Surplus Wedge", cls: "pill" }
+      ],
+      desc: "Live Texas Department of Licensing & Regulation specialty contractor ledger built for Texas E&S and middle-market brokers—tracking county-level trade licenses, upcoming 30/90-day renewal clocks, and lapsed compliance flags.",
+      features: "County & Renewal Clock Filters &middot; Account Brief Drawer &middot; CSV Export",
+      cta: "Open Live Terminal →"
     }
   ];
 
@@ -1633,7 +1671,7 @@
       </div>
 
       <div class="term-foot">
-        <span class="mono" style="font-size:11px; color:var(--ink-dim);">Dark Esri Map &middot; Account Brief Drawer &middot; PDF Export</span>
+        <span class="mono" style="font-size:11px; color:var(--ink-dim);">${cur.features}</span>
         <a href="${cur.url}" ${extAttrs} class="btn ${cur.live ? "btn-primary" : ""}">${cur.cta}</a>
       </div>
     `;
