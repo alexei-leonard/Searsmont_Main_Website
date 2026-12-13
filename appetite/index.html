@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Carrier Appetite &amp; Regulatory Filing Monitor — Searsmont Risk Co.</title>
+<meta name="description" content="Ungated commercial P&C carrier appetite screener pairing deterministic SERFF rate/rule filings and form withdrawals with monthly WA L&I market share telemetry." />
+<link rel="canonical" href="https://searsmontrisk.com/appetite/" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="./appetite.css" />
+</head>
+<body>
+
+<!-- =====================================================================
+     STICKY TOPBAR (mirrors searsmontrisk.com)
+===================================================================== -->
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a href="/" class="brand">
+      <svg width="32" height="32" viewBox="0 0 40 40" fill="none" aria-label="Searsmont Risk Co. Emblem">
+        <circle cx="20" cy="21" r="15" fill="#7A2329" stroke="#D5B893" stroke-opacity="0.45" stroke-width="1.2"/>
+        <circle cx="20" cy="21" r="12.2" stroke="#D5B893" stroke-opacity="0.22" stroke-width="0.7" stroke-dasharray="2 2"/>
+        <polygon points="20,4 8,30 20,25" fill="#E5C9A3"/>
+        <polygon points="20,4 32,30 20,25" fill="#A88961"/>
+        <polygon points="8,30 20,25 32,30 20,33" fill="#5E4931" fill-opacity="0.85"/>
+        <line x1="20" y1="4" x2="20" y2="25" stroke="#FFF8EB" stroke-opacity="0.5" stroke-width="0.75"/>
+      </svg>
+      <span class="brand-wordmark">Searsmont Risk Co.</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary Navigation">
+      <a href="/#thesis">Thesis</a>
+      <a href="/#methodology">Methodology</a>
+      <a href="/#terminals">Terminals</a>
+      <a href="/appetite/" class="nav-active" aria-current="page">Appetite Monitor</a>
+      <a href="/#faq">FAQ</a>
+    </nav>
+
+    <div class="nav-cta">
+      <a href="/#terminals" class="btn nav-cta-secondary">Launch Terminals</a>
+      <a href="/#access" class="btn btn-primary">Request Access</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- =====================================================================
+       1. HEADER & INSTITUTIONAL FRAMING
+  ===================================================================== -->
+  <section class="monitor-hero">
+    <div class="container hero-row">
+      <div>
+        <div class="eyebrow">Public Regulatory Register &middot; Ungated</div>
+        <h1 class="monitor-h1">
+          Carrier Appetite &amp; <em>Filing Monitor</em>
+        </h1>
+        <p class="monitor-sub">
+          Deterministic underwriting signals pairing primary state regulatory filings (SERFF Rate/Rule, Form Exits, DOI Bulletins) with first-party monthly licensing telemetry. Every row cites an exact filing reference, Loss Cost Multiplier, form code, or policy-count delta—zero predictive scores.
+        </p>
+      </div>
+
+      <div class="hero-side-actions">
+        <div class="cycle-badge">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span id="heroCycleBadgeText">Syncing telemetry cycle…</span>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-ghost btn-sm" id="copyViewLinkBtn">Copy Bookmarkable Link</button>
+          <a href="https://ledger.searsmontrisk.com" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Open WA Contractor Ledger &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       2. 4-CARD MARKET PULSE KPI STRIP
+  ===================================================================== -->
+  <section class="kpi-section" aria-label="Market Pulse KPIs">
+    <div class="container">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Tracked Carrier Signals</div>
+          <div class="kpi-val" id="kpiTotalSignals">—</div>
+          <div class="kpi-sub" id="kpiTotalSignalsSub">Syncing regulatory register…</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Tightening / Form-Exit Alerts</div>
+          <div class="kpi-val alert" id="kpiAlertCount">—</div>
+          <div class="kpi-sub" id="kpiAlertSub">Rate hikes, exclusions &amp; retreats</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Peak Filed Auto LCM</div>
+          <div class="kpi-val amber" id="kpiPeakMetric">—</div>
+          <div class="kpi-sub" id="kpiPeakSub">ISO Liability / Phys Dam LCM</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Telemetry Cycle Status</div>
+          <div class="kpi-val tan sm" id="kpiTelemetryStatus">Checking…</div>
+          <div class="kpi-sub" id="kpiTelemetrySub">First-party WA L&amp;I monthly snapshots</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       3. INTERACTIVE FILTER BAR & SCREENER TABLE
+  ===================================================================== -->
+  <section class="screener-section" aria-label="Carrier Appetite Screener">
+    <div class="container">
+      <div class="filter-shell">
+        <div class="filter-top-row">
+          <div class="search-wrap">
+            <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              type="search"
+              id="screenerSearch"
+              class="search-input"
+              placeholder="Search carrier, parent group, SERFF # (WNTM-134630761), form (CA MU 0037), or class (Heavy Trucks)…"
+              autocomplete="off"
+              aria-label="Search carrier filings and telemetry"
+            />
+            <button type="button" class="search-clear" id="searchClearBtn" aria-label="Clear search">&times;</button>
+          </div>
+
+          <select id="jurFilter" class="filter-select" aria-label="Filter by jurisdiction">
+            <option value="ALL">All Jurisdictions</option>
+            <option value="WA">WA Jurisdiction</option>
+          </select>
+
+          <select id="lobFilter" class="filter-select" aria-label="Filter by line of business">
+            <option value="ALL">All Lines of Business</option>
+            <option value="Commercial Auto">Commercial Auto</option>
+            <option value="General Liability">General Liability</option>
+            <option value="CMP / BOP">CMP / BOP</option>
+            <option value="Umbrella / Excess">Umbrella / Excess</option>
+            <option value="Workers Comp">Workers Comp</option>
+            <option value="Inland Marine">Inland Marine</option>
+          </select>
+
+          <button type="button" class="tightening-toggle" id="tighteningToggle" aria-pressed="false">
+            <span class="toggle-dot" aria-hidden="true"></span>
+            <span>Tightening Only</span>
+          </button>
+        </div>
+
+        <div class="filter-pills-row">
+          <div class="pill-group" role="tablist" aria-label="Filing Type Filter">
+            <button type="button" class="filter-pill active" data-mode="ALL" aria-pressed="true">
+              All Filings <span class="pill-count" id="countAll">0</span>
+            </button>
+            <button type="button" class="filter-pill" data-mode="SERFF_RATE_RULE" aria-pressed="false">
+              SERFF Rate / Rule <span class="pill-count" id="countRate">0</span>
+            </button>
+            <button type="button" class="filter-pill" data-mode="SERFF_FORM_EXIT" aria-pressed="false">
+              Form Exits &amp; Exclusions <span class="pill-count" id="countExit">0</span>
+            </button>
+            <button type="button" class="filter-pill" data-mode="TELEMETRY" aria-pressed="false">
+              L&amp;I Share Deltas <span class="pill-count" id="countTelemetry">0</span>
+            </button>
+            <button type="button" class="filter-pill" data-mode="OTHER_FILINGS" aria-pressed="false">
+              FMCSA / E&amp;S <span class="pill-count" id="countOther">0</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Data Table Shell -->
+      <div class="table-shell">
+        <div class="table-meta-bar">
+          <div class="table-meta-left" id="tableMetaLeft">Loading regulatory register…</div>
+          <div class="table-meta-right" id="tableMetaRight">WA OIC / SERFF &middot; WA L&amp;I Monthly Snapshots</div>
+        </div>
+
+        <div class="table-scroll">
+          <table class="screener-table">
+            <thead id="screenerHead"></thead>
+            <tbody id="screenerBody"></tbody>
+          </table>
+        </div>
+
+        <div class="pagination-bar" id="paginationBar" style="display:none;">
+          <div class="mono" style="font-size:11px; color:var(--ink-muted);" id="pageInfo"></div>
+          <div class="page-controls">
+            <button type="button" class="page-btn" id="prevPageBtn">&larr; Prev</button>
+            <button type="button" class="page-btn" id="nextPageBtn">Next &rarr;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       4. PROVENANCE & COMPLIANCE GUARDRAILS
+  ===================================================================== -->
+  <section class="provenance-section" aria-label="Methodology and Compliance">
+    <div class="container">
+      <div class="provenance-grid">
+        <div class="prov-card">
+          <div class="prov-num">01 / DETERMINISTIC CITATIONS</div>
+          <h3>Zero black-box sentiment scores</h3>
+          <p>Every appetite alert ties back to a verifiable SERFF tracking number, ISO Loss Cost Multiplier, endorsement/form code, regulatory bulletin, or exact monthly policy-count snapshot.</p>
+        </div>
+        <div class="prov-card">
+          <div class="prov-num">02 / QUARTERLY MANUAL CURATION</div>
+          <h3>NAIC-compliant filing workflow</h3>
+          <p>Rate, rule, and form-withdrawal records are reviewed and curated manually each quarter across leading admitted and E&amp;S carrier groups—strictly without automated SERFF scraping.</p>
+        </div>
+        <div class="prov-card">
+          <div class="prov-num">03 / PUBLIC AGGREGATE SCOPE</div>
+          <h3>Carrier-level telemetry, zero PII</h3>
+          <p>This public monitor serves regulatory reference records and aggregated carrier-by-trade counts only. Individual insured names, policy numbers, and renewal briefs remain gated inside Searsmont Terminals.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <div style="display:flex; align-items:center; gap:10px;">
+      <a href="/" class="disp" style="color:var(--tan); font-size:15px; font-weight:600;">Searsmont Risk Co.</a>
+      <span class="mono" style="font-size:11px;">&copy; 2026</span>
+    </div>
+    <div class="footer-links">
+      <a href="/">Overview</a>
+      <a href="/appetite/" style="color:var(--tan);">Appetite Monitor</a>
+      <a href="https://ledger.searsmontrisk.com" target="_blank" rel="noopener">WA Contractors</a>
+      <a href="https://aviation.searsmontrisk.com" target="_blank" rel="noopener">Aviation &amp; MRO</a>
+      <a href="https://auction.searsmontrisk.com" target="_blank" rel="noopener">U.S. Auctions</a>
+      <a href="mailto:searsmontrisk@gmail.com" style="color:var(--tan);">searsmontrisk@gmail.com</a>
+    </div>
+  </div>
+</footer>
+
+<script src="./appetite.js" defer></script>
+</body>
+</html>
